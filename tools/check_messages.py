@@ -120,6 +120,8 @@ def fill(s, id_):
             s = s.replace("%s", LONG_DATE)
         elif id_ in ("T_EXPORT_FILE", "T_EXPORT_REPLACE", "T_DONE_EXPORT"):
             s = s.replace("%s", LONG_FILE)
+        elif id_ == "T_UPDATE_NONE":
+            s = s.replace("%s", "10.10 beta 1234567")
         else:
             s = s.replace("%s", "v10.10" if "SD2Cloud" in s else "999 MB")
     if id_ in ("T_HELPER_SPACE", "T_HELPER_SPACE_NEED", "T_HELPER_FULL", "T_FREE_KB", "T_SAVE_KB", "T_TPL_SUMMARY"):

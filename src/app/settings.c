@@ -460,7 +460,16 @@ static void check_updates_now(int back)
             return;
         }
         if (r == 0) {
+#ifdef BETA_BUILD
+            char ver[48];
+            if (APP_COMMIT[0])
+                snprintf(ver, sizeof(ver), "%s beta %s", APP_VERSION, APP_COMMIT);
+            else
+                snprintf(ver, sizeof(ver), "%s beta", APP_VERSION);
+            snprintf(t, sizeof(t), T(T_UPDATE_NONE), ver);
+#else
             snprintf(t, sizeof(t), T(T_UPDATE_NONE), APP_VERSION);
+#endif
             message_wait(0, NULL, COLOR_OK, t);
             return;
         }
