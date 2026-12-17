@@ -206,10 +206,15 @@ T_CARD_EMPTY = Este cartão não contém dados salvos.
 T_IGR_DONE = Envio concluído
 # Up to 2 lines. English: No memory cards have changed.
 T_IGR_NOTHING = Nenhum cartão de memória foi alterado.
+# Button. English: Exit
 T_IGR_AFTER = Saída
+# Up to 3 lines. English: Exit: %s
 T_IGR_AFTER_NOW = Saída: %s
+# Up to 3 lines. English: Turn off the PS2
 T_POWER_OFF = Desligar o PS2
+# Up to 3 lines. English: The PS2 will turn off in %d s.
 T_POWER_OFF_SOON = O PS2 será desligado em %d s.
+# Up to 3 lines. English: Don't turn off
 T_POWER_OFF_NO = Não desligar
 # One line. English: Sync now
 T_SYNC_NOW = Sincronizar agora
@@ -249,11 +254,13 @@ T_DONE_DELETE = Eliminação concluída.
 T_DELETE_ASK = Deseja excluir "%s"?
 # Up to 3 lines. English: It will be permanently removed from %s. This action cannot be undone.
 T_DELETE_TEXT = Será removido permanentemente de %s. Esta ação não pode ser desfeita.
+# Up to 3 lines. English: It will be removed from %s. A copy will be kept in Tools > Safety copies.
 T_DELETE_TEXT_SAFE = Será removido de %s. Uma cópia ficará em Ferramentas > Cópias de segurança.
 # Up to 3 lines. English: %s already contains data with the same name.
 T_ERR_EXISTS = %s já contém dados com o mesmo nome.
 # Up to 3 lines. English: There is not enough free space on %s.
 T_ERR_FULL = Não há espaço livre suficiente em %s.
+# Up to 3 lines. English: Needed: %d KB · Free: %d KB
 T_ROOM_NEED_FREE = Necessário: %d KB · Livre: %d KB
 # Up to 3 lines. English: Unable to write to the memory card.
 T_ERR_MC_WRITE = Não foi possível gravar no cartão de memória.
@@ -791,9 +798,13 @@ T_MARK_SAME_TEXT = Um cartão não pode conter dois saves com a mesma pasta. Des
 T_MARK_SAME_SELECTED = Selecionado: %s (%s)
 # One line. English: This one: %s (%s)
 T_MARK_SAME_THIS = Este: %s (%s)
+# Up to 3 lines. English: On the card: %s
 T_THERE_SAVED = No cartão: %s
+# Up to 3 lines. English: This save: %s
 T_THIS_SAVED = Este save: %s
+# Up to 3 lines. English: The save on the card is the newer one.
 T_THERE_NEWER = O save que está no cartão é mais recente.
+# Up to 3 lines. English: Newer at the destination: %d
 T_THERE_NEWER_N = Mais recentes no destino: %d
 # One line. English: Convert to Game ID
 T_MIGRATE = Converter para Game ID
@@ -903,7 +914,9 @@ T_SAFETY_FAILED_TEXT = Deseja continuar mesmo assim?
 T_SAFETY_NONE = Não há cópias de segurança.
 # Up to 2 lines. English: A safety copy will be created first (Tools > Safety copies).
 T_SAFETY_NOTE = Uma cópia de segurança será criada antes (Ferramentas > Cópias de segurança).
+# Up to 3 lines. English: A copy of each save replaced will be kept in Tools > Safety copies.
 T_SAFETY_SAVES_NOTE = Uma cópia de cada save substituído ficará em Ferramentas > Cópias de segurança.
+# Up to 4 lines. English: Before a card is deleted or changed, or a save is deleted or replaced, a copy of it is kept in Tools > Safety copies. The copies take room on the microSD until they are deleted.
 T_SAFETY_ON_NOTE = Antes de excluir ou alterar um cartão, ou de excluir ou substituir um save, uma cópia dele fica em Ferramentas > Cópias de segurança. As cópias ocupam espaço no microSD até serem excluídas.
 # Up to 2 lines. English: Replace %s with its copy from %s?
 T_SAFETY_REPLACE_ASK = Deseja substituir %s pela cópia de %s?
@@ -919,7 +932,9 @@ T_SAFETY_RESTORED = Cópia de segurança restaurada.
 T_SAFETY_RESTORE_FAILED = Não foi possível restaurar a cópia de segurança.
 # Up to 2 lines. English: Delete the safety copy of %s (%s)?
 T_SAFETY_DELETE_ASK = Deseja excluir a cópia de segurança de %s (%s)?
+# Up to 5 lines. English: Save of %s, from the card %s.
 T_SAFETY_SAVE_OF = Save de %s, do cartão %s.
+# Up to 3 lines. English: The whole card %s.
 T_SAFETY_CARD_OF = Cartão %s inteiro.
 # One line. English: Backup by save
 T_SET_SAVE_BACKUP = Backup por save
@@ -951,6 +966,7 @@ T_SAVE_VERSION_DONE = Versão restaurada.
 T_SAVE_VERSION_FAILED = Não foi possível restaurar a versão.
 # One line. English: Memory Card %d
 T_MEMCARD_SLOT = Memory Card %d
+# Up to 3 lines. English: In use on the %s
 T_IN_USE_ON = Em uso no %s
 # Up to 5 lines. English: Move saves between the Memory Cards and the other cards, and back them up to Google Drive.
 T_MEMCARD_HINT_ALONE = Transfira saves entre os Memory Cards e os outros cartões e faça backup no Google Drive.
@@ -1050,6 +1066,8 @@ T_TPL_APPLY_MENU = Aplicar template...
 T_TPL_APPLY_TITLE = Aplicar template
 # One line. English: All game cards
 T_TPL_ALL_CARDS = Todos os cartões de jogo
+# One line. English: All OPL VMCs
+T_TPL_ALL_VMCS = Todos os VMCs do OPL
 # One line. English: Select cards
 T_TPL_PICK_CARDS = Selecionar cartões
 # Up to 3 lines. English: Apply the template "%s" to the selected cards?
@@ -1064,20 +1082,38 @@ T_TPL_MAIN = Padrão
 T_TPL_MAIN_NOW = "%s" definido como template padrão.
 # Up to 3 lines. English: Apply the template "%s" to the game cards?
 T_TPL_GAMES_ASK = Deseja aplicar o template "%s" aos cartões de jogo?
+# Up to 3 lines. English: Apply the template "%s" to the OPL VMCs?
+T_TPL_VMCS_ASK = Deseja aplicar o template "%s" aos VMCs do OPL?
+# Up to 3 lines. English: Apply the template "%s" to the game cards and OPL VMCs?
+T_TPL_BOTH_ASK = Deseja aplicar o template "%s" aos cartões de jogo e VMCs do OPL?
 # Up to 3 lines. English: Cards without the template's saves: %d
 T_TPL_GAMES_N = Cartões sem os saves do template: %d
 # Up to 3 lines. English: Every game card already has the saves of this template.
 T_TPL_GAMES_NONE = Todos os cartões de jogo já têm os saves deste template.
+# Up to 3 lines. English: Every OPL VMC already has the saves of this template.
+T_TPL_VMCS_NONE = Todos os VMCs do OPL já têm os saves deste template.
+# Up to 3 lines. English: Every card already has the saves of this template.
+T_TPL_BOTH_NONE = Todos os cartões já têm os saves deste template.
 # Up to 3 lines. English: There are no game cards on the MMCE.
 T_TPL_NO_GAME_CARDS = Não há cartões de jogo no MMCE.
+# Up to 3 lines. English: There are no OPL VMCs.
+T_TPL_NO_VMCS = Não há VMCs do OPL.
 # One line. English: Checking the game cards...
 T_TPL_CHECKING = Verificando os cartões de jogo...
+# One line. English: Checking the OPL VMCs...
+T_TPL_CHECKING_VMCS = Verificando os VMCs do OPL...
+# One line. English: Checking the cards...
+T_TPL_CHECKING_ALL = Verificando os cartões...
 # Up to 3 lines. English: Cards that got saves: %d
 T_TPL_GAMES_GOT = Cartões que receberam saves: %d
 # Up to 3 lines. English: Cards not changed: %d
 T_TPL_GAMES_LEFT = Cartões não alterados: %d
 # Up to 2 lines. English: Game cards without their template: %d
 T_TPL_WARN = Cartões de jogo sem o template: %d
+# Up to 2 lines. English: OPL VMCs without their template: %d
+T_TPL_WARN_VMC = VMCs do OPL sem o template: %d
+# Up to 2 lines. English: Cards without their template: %d
+T_TPL_WARN_BOTH = Cartões sem o template: %d
 # Button. English: Don't warn
 T_TPL_NO_WARN = Não avisar
 # One line. English: Re-enable warnings
@@ -1088,6 +1124,10 @@ T_TPL_GAMES = Jogos do template
 T_TPL_UPDATE = Atualizar saves existentes
 # Up to 3 lines. English: Update the saves of the template "%s" on the game cards?
 T_TPL_UPDATE_ASK = Deseja atualizar os saves do template "%s" nos cartões de jogo?
+# Up to 3 lines. English: Update the saves of the template "%s" on the OPL VMCs?
+T_TPL_UPDATE_VMCS_ASK = Deseja atualizar os saves do template "%s" nos VMCs do OPL?
+# Up to 3 lines. English: Update the saves of the template "%s" on the selected cards?
+T_TPL_UPDATE_PICK_ASK = Deseja atualizar os saves do template "%s" nos cartões selecionados?
 # Up to 4 lines. English: Only the saves of this template that a card already has are replaced, with the template's version. No other save is changed.
 T_TPL_UPDATE_NOTE = Só os saves deste template que o cartão já tem são substituídos, pela versão do template. Nenhum outro save é alterado.
 # Button. English: Update

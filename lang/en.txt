@@ -211,10 +211,15 @@ T_CARD_EMPTY = This memory card contains no saved data.
 T_IGR_DONE = Upload complete
 # Up to 2 lines.
 T_IGR_NOTHING = No memory cards have changed.
+# Button.
 T_IGR_AFTER = Exit
+# Up to 3 lines.
 T_IGR_AFTER_NOW = Exit: %s
+# Up to 3 lines.
 T_POWER_OFF = Turn off the PS2
+# Up to 3 lines.
 T_POWER_OFF_SOON = The PS2 will turn off in %d s.
+# Up to 3 lines.
 T_POWER_OFF_NO = Don't turn off
 # One line.
 T_SYNC_NOW = Sync now
@@ -254,11 +259,13 @@ T_DONE_DELETE = Deleted.
 T_DELETE_ASK = Delete "%s"?
 # Up to 3 lines.
 T_DELETE_TEXT = It will be permanently removed from %s. This action cannot be undone.
+# Up to 3 lines.
 T_DELETE_TEXT_SAFE = It will be removed from %s. A copy will be kept in Tools > Safety copies.
 # Up to 3 lines.
 T_ERR_EXISTS = %s already contains data with the same name.
 # Up to 3 lines.
 T_ERR_FULL = There is not enough free space on %s.
+# Up to 3 lines.
 T_ROOM_NEED_FREE = Needed: %d KB · Free: %d KB
 # Up to 3 lines.
 T_ERR_MC_WRITE = Unable to write to the memory card.
@@ -796,9 +803,13 @@ T_MARK_SAME_TEXT = A card can't contain two saves with the same folder. Replace 
 T_MARK_SAME_SELECTED = Selected: %s (%s)
 # One line.
 T_MARK_SAME_THIS = This one: %s (%s)
+# Up to 3 lines.
 T_THERE_SAVED = On the card: %s
+# Up to 3 lines.
 T_THIS_SAVED = This save: %s
+# Up to 3 lines.
 T_THERE_NEWER = The save on the card is the newer one.
+# Up to 3 lines.
 T_THERE_NEWER_N = Newer at the destination: %d
 # One line.
 T_MIGRATE = Convert to Game ID
@@ -908,7 +919,9 @@ T_SAFETY_FAILED_TEXT = Continue anyway?
 T_SAFETY_NONE = There are no safety copies.
 # Up to 2 lines.
 T_SAFETY_NOTE = A safety copy will be created first (Tools > Safety copies).
+# Up to 3 lines.
 T_SAFETY_SAVES_NOTE = A copy of each save replaced will be kept in Tools > Safety copies.
+# Up to 4 lines.
 T_SAFETY_ON_NOTE = Before a card is deleted or changed, or a save is deleted or replaced, a copy of it is kept in Tools > Safety copies. The copies take room on the microSD until they are deleted.
 # Up to 2 lines.
 T_SAFETY_REPLACE_ASK = Replace %s with its copy from %s?
@@ -924,7 +937,9 @@ T_SAFETY_RESTORED = Safety copy restored.
 T_SAFETY_RESTORE_FAILED = Unable to restore the safety copy.
 # Up to 2 lines.
 T_SAFETY_DELETE_ASK = Delete the safety copy of %s (%s)?
+# Up to 5 lines.
 T_SAFETY_SAVE_OF = Save of %s, from the card %s.
+# Up to 3 lines.
 T_SAFETY_CARD_OF = The whole card %s.
 # One line.
 T_SET_SAVE_BACKUP = Backup by save
@@ -956,6 +971,7 @@ T_SAVE_VERSION_DONE = Version restored.
 T_SAVE_VERSION_FAILED = Unable to restore the version.
 # One line.
 T_MEMCARD_SLOT = Memory Card %d
+# Up to 3 lines.
 T_IN_USE_ON = In use on the %s
 # Up to 5 lines.
 T_MEMCARD_HINT_ALONE = Move saves between the Memory Cards and the other cards, and back them up to Google Drive.
@@ -1056,6 +1072,8 @@ T_TPL_APPLY_TITLE = Apply template
 # One line.
 T_TPL_ALL_CARDS = All game cards
 # One line.
+T_TPL_ALL_VMCS = All OPL VMCs
+# One line.
 T_TPL_PICK_CARDS = Select cards
 # Up to 3 lines.
 T_TPL_PICK_ASK = Apply the template "%s" to the selected cards?
@@ -1070,19 +1088,37 @@ T_TPL_MAIN_NOW = "%s" set as the default template.
 # Up to 3 lines.
 T_TPL_GAMES_ASK = Apply the template "%s" to the game cards?
 # Up to 3 lines.
+T_TPL_VMCS_ASK = Apply the template "%s" to the OPL VMCs?
+# Up to 3 lines.
+T_TPL_BOTH_ASK = Apply the template "%s" to the game cards and OPL VMCs?
+# Up to 3 lines.
 T_TPL_GAMES_N = Cards without the template's saves: %d
 # Up to 3 lines.
 T_TPL_GAMES_NONE = Every game card already has the saves of this template.
 # Up to 3 lines.
+T_TPL_VMCS_NONE = Every OPL VMC already has the saves of this template.
+# Up to 3 lines.
+T_TPL_BOTH_NONE = Every card already has the saves of this template.
+# Up to 3 lines.
 T_TPL_NO_GAME_CARDS = There are no game cards on the MMCE.
+# Up to 3 lines.
+T_TPL_NO_VMCS = There are no OPL VMCs.
 # One line.
 T_TPL_CHECKING = Checking the game cards...
+# One line.
+T_TPL_CHECKING_VMCS = Checking the OPL VMCs...
+# One line.
+T_TPL_CHECKING_ALL = Checking the cards...
 # Up to 3 lines.
 T_TPL_GAMES_GOT = Cards that got saves: %d
 # Up to 3 lines.
 T_TPL_GAMES_LEFT = Cards not changed: %d
 # Up to 2 lines.
 T_TPL_WARN = Game cards without their template: %d
+# Up to 2 lines.
+T_TPL_WARN_VMC = OPL VMCs without their template: %d
+# Up to 2 lines.
+T_TPL_WARN_BOTH = Cards without their template: %d
 # Button.
 T_TPL_NO_WARN = Don't warn
 # One line.
@@ -1093,6 +1129,10 @@ T_TPL_GAMES = Template games
 T_TPL_UPDATE = Update existing saves
 # Up to 3 lines.
 T_TPL_UPDATE_ASK = Update the saves of the template "%s" on the game cards?
+# Up to 3 lines.
+T_TPL_UPDATE_VMCS_ASK = Update the saves of the template "%s" on the OPL VMCs?
+# Up to 3 lines.
+T_TPL_UPDATE_PICK_ASK = Update the saves of the template "%s" on the selected cards?
 # Up to 4 lines.
 T_TPL_UPDATE_NOTE = Only the saves of this template that a card already has are replaced, with the template's version. No other save is changed.
 # Button.

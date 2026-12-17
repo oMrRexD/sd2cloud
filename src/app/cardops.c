@@ -318,6 +318,7 @@ int vmc_create(const save_ref_t *saves, int n)
         return 0;
     ok = make_card(path, name, (long long)mb << 20, 0, &failed);
     if (ok >= 0 && (c = vmc_append(p->folder, name)) != NULL) {
+        templates_new_card(c, 1);
         cards_recheck(c);
         cardsUnsorted = 1;
     }

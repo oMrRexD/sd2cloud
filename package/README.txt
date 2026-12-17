@@ -373,24 +373,25 @@ asks for. SELECT, on the main screen, opens the tools; Templates is the first.
   a card without enough space is left as it is.
   - All game cards: every game card missing saves of the template gets them, one after the other, and SD2Cloud
     says how many did.
-  - Select cards: the same, for the cards you mark, game cards or not (X marks and unmarks, SQUARE marks or
-    unmarks all, START applies).
-  - Update existing saves is the one that replaces: on the game cards, the template's saves that a card has in
-    another version are replaced by the template's. Nothing else on the card changes, missing saves are not
-    added, and it asks first.
+  - All OPL VMCs (when there are OPL VMCs): the same, for every OPL VMC.
+  - Select cards: the same, for the cards or OPL VMCs you mark (X marks and unmarks, SQUARE marks or unmarks all,
+    START applies).
+  - Update existing saves is the one that replaces: you choose All game cards, All OPL VMCs or Select cards, and the
+    template's saves that a card already has in another version are replaced by the template's. Nothing else on the
+    card changes, missing saves are not added, and it asks first.
   Putting a template's saves into a card doesn't count as a change for the sync: a card that was synced stays
   synced.
-- Set as default: the default template is the one every game card should have (a yellow light marks it in the
-  list). When SD2Cloud opens and a game card doesn't have it, like a new game's card, SD2Cloud says which cards
-  and waits for an answer: X applies it, O leaves it for later, SQUARE stops the warning for those cards. Each
-  card is asked about once, and again only when its templates get other saves.
+- Set as default: the default template is the one every game card and OPL VMC should have (a yellow light marks it in
+  the list). When SD2Cloud opens and a game card or OPL VMC doesn't have it, like a new game's card, SD2Cloud says
+  which cards and waits for an answer: X applies it, O leaves it for later, SQUARE stops the warning for those cards.
+  Each card is asked about once, and again only when its templates get other saves.
 - Template games: a template that isn't the default can be tied to some games. X marks and unmarks each game (a
   green tick), SQUARE marks or unmarks all. The cards of those games are then treated the way the default
   template treats every game card.
 - Auto-apply (the last row of the list, On or Off): with automatic sync, when you quit a game with IGR, the game
-  cards about to be sent get the saves they are missing from their templates, without asking, before they are
-  sent. A card is only changed then when it is surely not the one in the sd2psx (by then OPL has switched back to
-  the BootCard); any other card is left for the warning the next time SD2Cloud opens.
+  cards and OPL VMCs about to be sent get the saves they are missing from their templates, without asking, before
+  they are sent. A game card is only changed then when it is surely not the one in the sd2psx (by then OPL has
+  switched back to the BootCard); any other card is left for the warning the next time SD2Cloud opens.
 - Applied by hand to the card the sd2psx is using, a template goes in through the memory card slot, the same way
   a game would write it.
 A template is a folder in SD2Cloud/templates on the MMCE, with a .psu file for each save: a .psu put there with a

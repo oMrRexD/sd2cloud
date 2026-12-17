@@ -95,11 +95,12 @@ Funciona con:
   Drive y restaurada desde allí.
 - Si la microSD tiene tarjetas de un sd2psx y de una MemCard PRO2, **L2 y R2** cambian entre las tarjetas de uno y de
   otro, para que copies partidas entre los dos.
-- **Plantillas**: una plantilla es un conjunto de partidas que eliges de tus tarjetas, para ponerlas en cualquier
-  tarjeta de una vez. Una de ellas puede ser la plantilla **principal**, la que toda tarjeta de juego debería tener:
-  se puede poner en todas de una vez y, cuando la tarjeta de un juego nuevo no la tiene, SD2Cloud ofrece ponerla al
-  abrirse. Con la sincronización automática, la tarjeta que usó un juego recibe sus plantillas sola cuando sales del
-  juego. Las plantillas están en **Utilidades** (SELECT).
+- **Plantillas**: una plantilla es un conjunto de partidas que eliges de tus tarjetas (por ejemplo, tu configuración
+  de red `BWNETCNF`), para ponerlas en cualquier tarjeta o VMC del OPL de una vez, o actualizar copias ya existentes
+  por lotes. Una de ellas puede ser la plantilla **principal**, la que toda tarjeta de juego y VMC del OPL debería
+  tener: se puede poner en todas de una vez y, cuando una tarjeta de juego o VMC del OPL no la tiene, SD2Cloud ofrece
+  ponerla al abrirse. Con la sincronización automática, una tarjeta de juego o VMC del OPL que cambió recibe sus
+  plantillas sola cuando sales del juego. Las plantillas están en **Utilidades** (SELECT).
 
 **Además**
 - Funciona **sin sd2psx**: ábrelo desde una memoria USB, un MX4SIO o el disco duro interno, y guarda sus datos allí.

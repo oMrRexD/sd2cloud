@@ -104,7 +104,8 @@ def fill(s, id_):
                              "T_CONFIRM_EXPORT", "T_TPL_REMOVE_ASK", "T_CLOUD_DELETE_ASK"):
         s = s.replace("%s", LONG_SAVE, 1).replace("%s", LONG_CARD)
     if "%s" in s and id_ in ("T_TPL_CREATE_ASK", "T_TPL_CREATED", "T_TPL_DELETE_ASK", "T_TPL_ADD_ASK",
-                             "T_TPL_MAIN_NOW", "T_TPL_GAMES_ASK", "T_TPL_UPDATE_ASK", "T_TPL_PICK_ASK"):
+                             "T_TPL_MAIN_NOW", "T_TPL_GAMES_ASK", "T_TPL_VMCS_ASK", "T_TPL_BOTH_ASK",
+                             "T_TPL_UPDATE_ASK", "T_TPL_UPDATE_VMCS_ASK", "T_TPL_UPDATE_PICK_ASK", "T_TPL_PICK_ASK"):
         s = s.replace("%s", LONG_TEMPLATE, 1).replace("%s", LONG_CARD)
     if id_ == "T_TPL_SUMMARY":
         s = s.replace("%d", "32", 1)   # saves, then KB
@@ -239,10 +240,13 @@ PLACE = {
     "T_TPL_REMOVE": ("browser", 304, 1), "T_TPL_COPYING": ("text", 296, 1),
     "T_TPL_APPLYING": ("text", 296, 1), "T_TPL_RENAMING": ("text", DIALOG, 1),
     "T_TPL_APPLY_MENU": ("text", 320, 1), "T_TPL_APPLY_TITLE": ("text", 400, 1), "T_TPL_MAKE_MAIN": ("text", 320, 1), "T_TPL_UNMAKE_MAIN": ("text", 320, 1), "T_TPL_WARN_AGAIN": ("text", 320, 1),
-    "T_TPL_MAIN": ("small", 100, 1), "T_TPL_CHECKING": ("text", DIALOG, 1), "T_TPL_WARN": ("text", WIDE, 2),
+    "T_TPL_MAIN": ("small", 100, 1), "T_TPL_CHECKING": ("text", DIALOG, 1), "T_TPL_CHECKING_VMCS": ("text", DIALOG, 1),
+    "T_TPL_CHECKING_ALL": ("text", DIALOG, 1), "T_TPL_WARN": ("text", WIDE, 2), "T_TPL_WARN_VMC": ("text", WIDE, 2),
+    "T_TPL_WARN_BOTH": ("text", WIDE, 2),
     "T_TPL_GAMES": ("text", 320, 1), "T_TPL_UPDATE": ("text", 320, 1), "T_TPL_AFTER_GAME": ("text", 236, 1),
     "T_TPL_AFTER_HINT": ("small", 212, 6), "T_TPL_ON": ("text", 200, 1), "T_TPL_OFF": ("text", 200, 1),
-    "T_TPL_UPDATE_NOTE": ("text", DIALOG, 4), "T_TPL_ALL_CARDS": ("text", 320, 1), "T_TPL_PICK_CARDS": ("text", 200, 1),
+    "T_TPL_UPDATE_NOTE": ("text", DIALOG, 4), "T_TPL_ALL_CARDS": ("text", 320, 1), "T_TPL_ALL_VMCS": ("text", 320, 1),
+    "T_TPL_PICK_CARDS": ("text", 200, 1),
     "T_TPL_NO_MAIN": ("small", 212, 1), "T_HELPER_UPDATING": ("text", DIALOG, 1), "T_SYNC_DISABLE": ("text", 320, 1), "T_SYNC_ENABLE": ("text", 320, 1),
     "T_MOVE_SAVES": ("text", 320, 1), "T_CARD_UNUSED": ("small", 244, 1), "T_SKIP_ASK": ("text", WIDE, 1),
     "T_SKIP_TEXT": ("text", WIDE, 1), "T_MOVE_SAVES_ASK": ("text", DIALOG, 2), "T_MOVE_SAVES_NOTE": ("text", DIALOG, 2),

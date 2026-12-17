@@ -93,11 +93,12 @@ Funciona com:
   e restaurado de lá.
 - Se o microSD tem cartões de um sd2psx e de um MemCard PRO2, **L2 e R2** alternam entre os cartões de um e do
   outro, para você copiar saves entre os dois.
-- **Templates**: um template é um conjunto de saves que você escolhe nos seus cartões, para colocar em qualquer
-  cartão de uma vez. Um deles pode ser o template **principal**, aquele que todo cartão de jogo deve ter: ele pode
-  ser colocado em todos de uma vez e, quando o cartão de um jogo novo não o tem, o SD2Cloud oferece colocá-lo ao
-  abrir. Com a sincronização automática, o cartão que um jogo usou recebe os templates dele sozinho quando você sai
-  do jogo. Os templates ficam em **Ferramentas** (SELECT).
+- **Templates**: um template é um conjunto de saves que você escolhe nos seus cartões (por exemplo, sua configuração
+  de rede `BWNETCNF`), para colocar em qualquer cartão ou VMC do OPL de uma vez, ou atualizar cópias já existentes em
+  lote. Um deles pode ser o template **padrão**, aquele que todo cartão de jogo e VMC do OPL deve ter: ele pode ser
+  colocado em todos de uma vez e, quando um cartão de jogo ou VMC do OPL não o tem, o SD2Cloud oferece colocá-lo ao
+  abrir. Com a sincronização automática, um cartão de jogo ou VMC do OPL alterado recebe os templates dele sozinho
+  quando você sai do jogo. Os templates ficam em **Ferramentas** (SELECT).
 
 **Além disso**
 - Funciona **sem sd2psx**: abra-o de um pendrive, de um MX4SIO ou do HD interno, e ele guarda os dados ali. Ele

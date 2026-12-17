@@ -208,10 +208,15 @@ T_CARD_EMPTY = На этой карте памяти нет сохранений
 T_IGR_DONE = Загрузка завершена
 # Up to 2 lines. English: No memory cards have changed.
 T_IGR_NOTHING = Ни одна карта памяти не изменилась.
+# Button. English: Exit
 T_IGR_AFTER = Выход
+# Up to 3 lines. English: Exit: %s
 T_IGR_AFTER_NOW = Выход: %s
+# Up to 3 lines. English: Turn off the PS2
 T_POWER_OFF = Выключить PS2
+# Up to 3 lines. English: The PS2 will turn off in %d s.
 T_POWER_OFF_SOON = PS2 выключится через %d с.
+# Up to 3 lines. English: Don't turn off
 T_POWER_OFF_NO = Не выключать
 # One line. English: Sync now
 T_SYNC_NOW = Синхронизировать сейчас
@@ -251,11 +256,13 @@ T_DONE_DELETE = Удалено.
 T_DELETE_ASK = Удалить «%s»?
 # Up to 3 lines. English: It will be permanently removed from %s. This action cannot be undone.
 T_DELETE_TEXT = Данные будут безвозвратно удалены с %s. Это действие нельзя отменить.
+# Up to 3 lines. English: It will be removed from %s. A copy will be kept in Tools > Safety copies.
 T_DELETE_TEXT_SAFE = Данные будут удалены с %s. Копия сохранится в разделе «Сервис > Страховые копии».
 # Up to 3 lines. English: %s already contains data with the same name.
 T_ERR_EXISTS = На %s уже есть данные с таким именем.
 # Up to 3 lines. English: There is not enough free space on %s.
 T_ERR_FULL = На %s недостаточно свободного места.
+# Up to 3 lines. English: Needed: %d KB · Free: %d KB
 T_ROOM_NEED_FREE = Нужно: %d КБ · Свободно: %d КБ
 # Up to 3 lines. English: Unable to write to the memory card.
 T_ERR_MC_WRITE = Не удалось выполнить запись на карту памяти.
@@ -793,9 +800,13 @@ T_MARK_SAME_TEXT = Карта не может содержать два сохр
 T_MARK_SAME_SELECTED = Отмечено: %s (%s)
 # One line. English: This one: %s (%s)
 T_MARK_SAME_THIS = Это: %s (%s)
+# Up to 3 lines. English: On the card: %s
 T_THERE_SAVED = На карте: %s
+# Up to 3 lines. English: This save: %s
 T_THIS_SAVED = Это сохранение: %s
+# Up to 3 lines. English: The save on the card is the newer one.
 T_THERE_NEWER = Сохранение на карте новее.
+# Up to 3 lines. English: Newer at the destination: %d
 T_THERE_NEWER_N = Новее в месте назначения: %d
 # One line. English: Convert to Game ID
 T_MIGRATE = Преобразовать в Game ID
@@ -905,7 +916,9 @@ T_SAFETY_FAILED_TEXT = Продолжить всё равно?
 T_SAFETY_NONE = Страховых копий нет.
 # Up to 2 lines. English: A safety copy will be created first (Tools > Safety copies).
 T_SAFETY_NOTE = Сначала будет создана страховая копия (Сервис > Страховые копии).
+# Up to 3 lines. English: A copy of each save replaced will be kept in Tools > Safety copies.
 T_SAFETY_SAVES_NOTE = Копия каждого заменённого сохранения сохранится в разделе «Сервис > Страховые копии».
+# Up to 4 lines. English: Before a card is deleted or changed, or a save is deleted or replaced, a copy of it is kept in Tools > Safety copies. The copies take room on the microSD until they are deleted.
 T_SAFETY_ON_NOTE = Перед удалением или изменением карты и перед удалением или заменой сохранения копия сохраняется в «Сервис > Страховые копии». Копии занимают место на microSD.
 # Up to 2 lines. English: Replace %s with its copy from %s?
 T_SAFETY_REPLACE_ASK = Заменить %s копией от %s?
@@ -921,7 +934,9 @@ T_SAFETY_RESTORED = Страховая копия восстановлена.
 T_SAFETY_RESTORE_FAILED = Не удалось восстановить страховую копию.
 # Up to 2 lines. English: Delete the safety copy of %s (%s)?
 T_SAFETY_DELETE_ASK = Удалить страховую копию %s (%s)?
+# Up to 5 lines. English: Save of %s, from the card %s.
 T_SAFETY_SAVE_OF = Сохранение «%s» с карты %s.
+# Up to 3 lines. English: The whole card %s.
 T_SAFETY_CARD_OF = Вся карта %s.
 # One line. English: Backup by save
 T_SET_SAVE_BACKUP = Копии по сохранениям
@@ -953,6 +968,7 @@ T_SAVE_VERSION_DONE = Версия восстановлена.
 T_SAVE_VERSION_FAILED = Не удалось восстановить версию.
 # One line. English: Memory Card %d
 T_MEMCARD_SLOT = Карта памяти %d
+# Up to 3 lines. English: In use on the %s
 T_IN_USE_ON = Используется в %s
 # Up to 5 lines. English: Move saves between the Memory Cards and the other cards, and back them up to Google Drive.
 T_MEMCARD_HINT_ALONE = Переносите сохранения между картами памяти и другими картами и делайте копии в Google Drive.
@@ -1052,6 +1068,8 @@ T_TPL_APPLY_MENU = Применить шаблон...
 T_TPL_APPLY_TITLE = Применить шаблон
 # One line. English: All game cards
 T_TPL_ALL_CARDS = Все карты игр
+# One line. English: All OPL VMCs
+T_TPL_ALL_VMCS = Все VMC OPL
 # One line. English: Select cards
 T_TPL_PICK_CARDS = Выбрать карты
 # Up to 3 lines. English: Apply the template "%s" to the selected cards?
@@ -1066,20 +1084,38 @@ T_TPL_MAIN = Основной
 T_TPL_MAIN_NOW = «%s» теперь основной шаблон.
 # Up to 3 lines. English: Apply the template "%s" to the game cards?
 T_TPL_GAMES_ASK = Применить шаблон «%s» к картам игр?
+# Up to 3 lines. English: Apply the template "%s" to the OPL VMCs?
+T_TPL_VMCS_ASK = Применить шаблон «%s» к VMC OPL?
+# Up to 3 lines. English: Apply the template "%s" to the game cards and OPL VMCs?
+T_TPL_BOTH_ASK = Применить шаблон «%s» к картам игр и VMC OPL?
 # Up to 3 lines. English: Cards without the template's saves: %d
 T_TPL_GAMES_N = Карт без сохранений шаблона: %d
 # Up to 3 lines. English: Every game card already has the saves of this template.
 T_TPL_GAMES_NONE = На всех картах игр уже есть сохранения этого шаблона.
+# Up to 3 lines. English: Every OPL VMC already has the saves of this template.
+T_TPL_VMCS_NONE = На всех VMC OPL уже есть сохранения этого шаблона.
+# Up to 3 lines. English: Every card already has the saves of this template.
+T_TPL_BOTH_NONE = На всех картах уже есть сохранения этого шаблона.
 # Up to 3 lines. English: There are no game cards on the MMCE.
 T_TPL_NO_GAME_CARDS = На MMCE нет карт игр.
+# Up to 3 lines. English: There are no OPL VMCs.
+T_TPL_NO_VMCS = Нет VMC OPL.
 # One line. English: Checking the game cards...
 T_TPL_CHECKING = Проверка карт игр...
+# One line. English: Checking the OPL VMCs...
+T_TPL_CHECKING_VMCS = Проверка VMC OPL...
+# One line. English: Checking the cards...
+T_TPL_CHECKING_ALL = Проверка карт...
 # Up to 3 lines. English: Cards that got saves: %d
 T_TPL_GAMES_GOT = Карт, получивших сохранения: %d
 # Up to 3 lines. English: Cards not changed: %d
 T_TPL_GAMES_LEFT = Карт без изменений: %d
 # Up to 2 lines. English: Game cards without their template: %d
 T_TPL_WARN = Карт игр без их шаблона: %d
+# Up to 2 lines. English: OPL VMCs without their template: %d
+T_TPL_WARN_VMC = VMC OPL без их шаблона: %d
+# Up to 2 lines. English: Cards without their template: %d
+T_TPL_WARN_BOTH = Карт без их шаблона: %d
 # Button. English: Don't warn
 T_TPL_NO_WARN = Не предупреждать
 # One line. English: Re-enable warnings
@@ -1090,6 +1126,10 @@ T_TPL_GAMES = Игры шаблона
 T_TPL_UPDATE = Обновить сохранения
 # Up to 3 lines. English: Update the saves of the template "%s" on the game cards?
 T_TPL_UPDATE_ASK = Обновить сохранения шаблона «%s» на картах игр?
+# Up to 3 lines. English: Update the saves of the template "%s" on the OPL VMCs?
+T_TPL_UPDATE_VMCS_ASK = Обновить сохранения шаблона «%s» на VMC OPL?
+# Up to 3 lines. English: Update the saves of the template "%s" on the selected cards?
+T_TPL_UPDATE_PICK_ASK = Обновить сохранения шаблона «%s» на отмеченных картах?
 # Up to 4 lines. English: Only the saves of this template that a card already has are replaced, with the template's version. No other save is changed.
 T_TPL_UPDATE_NOTE = Заменяются только те сохранения этого шаблона, которые уже есть на карте, версией из шаблона. Другие сохранения не меняются.
 # Button. English: Update

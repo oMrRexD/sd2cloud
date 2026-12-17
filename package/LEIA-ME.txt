@@ -392,27 +392,28 @@ rede que um jogo online pede. SELECT, na tela principal, abre as ferramentas; Te
   um save que o template já tem pode ser substituído pelo que você marcar.
 - Aplicar template coloca nos cartões os saves que ainda faltam neles. Um save que o cartão já tem nunca é
   tocado, e um cartão sem espaço suficiente fica como está.
-  - Todos os cartões de jogos: todo cartão de jogo que não tem saves do template os recebe, um depois do outro, e
+  - Todos os cartões de jogo: todo cartão de jogo que não tem saves do template os recebe, um depois do outro, e
     o SD2Cloud diz quantos receberam.
-  - Selecionar cartões: o mesmo, para os cartões que você marcar, de jogos ou não (X marca e desmarca, QUADRADO
+  - Todos os VMCs do OPL (quando houver VMCs do OPL): o mesmo, para todos os VMCs do OPL.
+  - Selecionar cartões: o mesmo, para os cartões ou VMCs do OPL que você marcar (X marca e desmarca, QUADRADO
     marca ou desmarca todos, START aplica).
-  - Atualizar saves existentes é a opção que substitui: nos cartões de jogos, os saves do template que um cartão
-    tem em outra versão são substituídos pelos do template. Nada mais no cartão muda, saves que faltam não são
-    acrescentados, e ele pergunta antes.
+  - Atualizar saves existentes é a opção que substitui: você escolhe Todos os cartões de jogo, Todos os VMCs do OPL
+    ou Selecionar cartões, e os saves do template que um cartão já tem em outra versão são substituídos pelos do
+    template. Nada mais no cartão muda, saves que faltam não são acrescentados, e ele pergunta antes.
   Colocar os saves de um template num cartão não conta como alteração para a sincronização: um cartão que estava
   sincronizado continua sincronizado.
-- Definir como principal: o template principal é o que todo cartão de jogo deve ter (uma luz amarela o marca na
-  lista). Quando o SD2Cloud abre e um cartão de jogo não o tem, como o cartão de um jogo novo, o SD2Cloud diz
-  quais cartões e espera uma resposta: X aplica, O deixa para depois, QUADRADO desativa o aviso para esses
-  cartões. Cada cartão é perguntado uma vez, e de novo só quando os templates dele ganham outros saves.
-- Jogos do template: um template que não é o principal pode ser ligado a alguns jogos. X marca e desmarca cada
+- Definir como padrão: o template padrão é o que todo cartão de jogo e VMC do OPL deve ter (uma luz amarela o marca
+  na lista). Quando o SD2Cloud abre e um cartão de jogo ou VMC do OPL não o tem, como o cartão de um jogo novo, o
+  SD2Cloud diz quais cartões e espera uma resposta: X aplica, O deixa para depois, QUADRADO desativa o aviso para
+  esses cartões. Cada cartão é perguntado uma vez, e de novo só quando os templates dele ganham outros saves.
+- Jogos do template: um template que não é o padrão pode ser ligado a alguns jogos. X marca e desmarca cada
   jogo (um visto verde), QUADRADO marca ou desmarca todos. Os cartões desses jogos passam a ser tratados como o
-  template principal trata todo cartão de jogo.
-- Aplicar automaticamente (a última linha da lista, Ativado ou Desativado): com a sincronização automática,
-  quando você sai de um jogo pelo IGR, os cartões de jogos que vão ser enviados recebem os saves que faltam dos
-  templates deles, sem perguntar, antes do envio. Um cartão só é alterado nesse momento quando com certeza não é o
-  que está no sd2psx (a essa altura, o OPL já voltou para o BootCard); qualquer outro fica para o aviso da
-  próxima vez que o SD2Cloud abrir.
+  template padrão trata todo cartão de jogo.
+- Aplicação automática (a última linha da lista, Ativado ou Desativado): com a sincronização automática,
+  quando você sai de um jogo pelo IGR, os cartões de jogo e VMCs do OPL que vão ser enviados recebem os saves que
+  faltam dos templates deles, sem perguntar, antes do envio. Um cartão de jogo só é alterado nesse momento quando com
+  certeza não é o que está no sd2psx (a essa altura, o OPL já voltou para o BootCard); qualquer outro fica para o
+  aviso da próxima vez que o SD2Cloud abrir.
 - Aplicado à mão no cartão que o sd2psx está usando, um template entra pelo slot do cartão de memória, do mesmo
   jeito que um jogo gravaria.
 Um template é uma pasta em SD2Cloud/templates no MMCE, com um arquivo .psu para cada save: um .psu colocado lá

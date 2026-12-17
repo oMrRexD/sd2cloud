@@ -297,17 +297,29 @@ static int template_into(const template_t *t, card_t *c, int replace, int show, 
     return r;
 }
 
-/* -------- the cards a template is for: the main template is every game card's, and any template can be a game's */
+/* -------- the cards a template is for: the main template is every game card's and OPL VMC's, and any template can
+ * also be a game's */
 
 static int gameCards[MAX_CARDS];   /* the cards a template is about to be put into (indexes in cards[]) */
 
-/* is that game card one the template is for? */
+/* how many cards match those TYPE_* flags */
+static int has_kind(int kinds)
+{
+    int i, n = 0;
+    for (i = 0; i < nCards; i++)
+        n += (cards[i].type & kinds) != 0;
+    return n;
+}
+
+/* is that card one the template is for? */
 static int card_of(const template_t *t, const card_t *c)
 {
+    if (c->type == TYPE_VMC)
+        return t == template_main();
     return c->type == TYPE_GAMEID && (t == template_main() || template_has_game(t, c->folder));
 }
 
-/* how many saves a game card lacks of its templates, all together (-1 = it has no template, or it can't be told) */
+/* how many saves a card lacks of its templates, all together (-1 = it has no template, or it can't be told) */
 static int card_lacks_its(const card_t *c)
 {
     const template_t *list[TPL_MAX];
@@ -320,15 +332,15 @@ static int card_lacks_its(const card_t *c)
     return count ? n : -1;
 }
 
-/* Into gameCards: the game cards that lack saves of that template (its = only the cards it is for); or, with no
- * template, the ones that lack saves of their own templates and aren't settled (and one that lacks nothing is
+/* Into gameCards: the cards of those kinds that lack saves of that template (its = only the cards it is for); or, with
+ * no template, the ones that lack saves of their own templates and aren't settled (and one that lacks nothing is
  * settled, from now on). Returns how many */
-static int cards_lacking(const template_t *t, int its)
+static int cards_lacking(const template_t *t, int its, int kinds)
 {
     int i, n = 0, k, changed = 0;
     for (i = 0; i < nCards; i++) {
         card_t *c = &cards[i];
-        if (c->type != TYPE_GAMEID)
+        if (!(c->type & kinds))
             continue;
         if (t) {
             if ((!its || card_of(t, c)) && card_lacks(c, t) > 0)
@@ -345,6 +357,15 @@ static int cards_lacking(const template_t *t, int its)
     if (changed)
         templates_save();
     return n;
+}
+
+/* which TYPE_* kinds are present among the first n entries of gameCards[] */
+static int list_kinds(int n)
+{
+    int i, kinds = 0;
+    for (i = 0; i < n; i++)
+        kinds |= cards[gameCards[i]].type;
+    return kinds;
 }
 
 /* The n cards of gameCards get that template, or (t NULL) each one its own templates, one card after the other on
@@ -371,7 +392,7 @@ static void cards_get(const template_t *t, int n, int replace)
         if (r == MCFS_ERR_CANCELLED)
             break;
         failed += r != MCFS_OK;
-        if (c->type == TYPE_GAMEID && r == MCFS_OK && card_lacks_its(c) == 0)
+        if ((c->type == TYPE_GAMEID || c->type == TYPE_VMC) && r == MCFS_OK && card_lacks_its(c) == 0)
             templates_settle(c->id, c->folder);
     }
     apply_done();
@@ -382,72 +403,80 @@ static void cards_get(const template_t *t, int n, int replace)
     report(failed ? COLOR_WARN : COLOR_OK, got, NULL, failed ? left : NULL);
 }
 
-/* "Apply to the game cards": every game card that lacks saves of the template gets them (its = only the cards the
- * template is for), once the user agrees. quiet = nothing is said when there is nothing to do */
-static void template_to_game_cards(template_t *t, int quiet, int its)
+/* "All game cards" / "All OPL VMCs" (or both when setting the default template): every card of those kinds that lacks
+ * saves of the template gets them (its = only the cards the template is for), once the user agrees. quiet = nothing is
+ * said when there is nothing to do */
+static void template_to_cards(template_t *t, int quiet, int its, int kinds)
 {
     char s[300], f[100];
-    int i, n, games = 0;
-    for (i = 0; i < nCards; i++)
-        games += cards[i].type == TYPE_GAMEID;
-    if (!t->n || !games) {
+    int n, gotKinds, total = has_kind(kinds);
+    if (!t->n || !total) {
         if (!quiet)
-            message_wait(0, NULL, COLOR_WARN, T(t->n ? T_TPL_NO_GAME_CARDS : T_TPL_EMPTY));
+            message_wait(0, NULL, COLOR_WARN, T(!t->n ? T_TPL_EMPTY : kinds == TYPE_VMC ? T_TPL_NO_VMCS : T_TPL_NO_GAME_CARDS));
         return;
     }
-    message(0, NULL, COLOR_TEXT, T(T_TPL_CHECKING));
+    message(0, NULL, COLOR_TEXT,
+            T(kinds == TYPE_GAMEID ? T_TPL_CHECKING : kinds == TYPE_VMC ? T_TPL_CHECKING_VMCS : T_TPL_CHECKING_ALL));
     find_active();
-    if (!(n = cards_lacking(t, its))) {
+    if (!(n = cards_lacking(t, its, kinds))) {
         if (!quiet)
-            message_wait(0, NULL, COLOR_OK, T(T_TPL_GAMES_NONE));
+            message_wait(0, NULL, COLOR_OK,
+                         T(kinds == TYPE_GAMEID ? T_TPL_GAMES_NONE : kinds == TYPE_VMC ? T_TPL_VMCS_NONE : T_TPL_BOTH_NONE));
         return;
     }
-    snprintf(s, sizeof(s), T(T_TPL_GAMES_ASK), t->name);
+    gotKinds = list_kinds(n);
+    snprintf(s, sizeof(s), T(gotKinds == TYPE_VMC ? T_TPL_VMCS_ASK : gotKinds == TYPE_GAMEID ? T_TPL_GAMES_ASK : T_TPL_BOTH_ASK),
+             t->name);
     snprintf(f, sizeof(f), T(T_TPL_GAMES_N), n);
     if (confirm(s, f, T_TPL_APPLY))
         cards_get(t, n, 0);
 }
 
-/* "Update existing saves": on the game cards, the saves of the template that a card already has in another version
- * give way to the template's. The only thing here that writes over a save, never over one that isn't the
- * template's, and it says so before */
-static void template_update_cards(template_t *t)
+/* "Update existing saves": on every card of those kinds (game cards or OPL VMCs), the saves of the template that a
+ * card already has in another version give way to the template's. The only thing here that writes over a save, never
+ * over one that isn't the template's, and it says so before */
+static void template_update_kind(template_t *t, int kinds)
 {
     char s[300];
     int i, n = 0;
     for (i = 0; i < nCards; i++)
-        if (cards[i].type == TYPE_GAMEID)
+        if (cards[i].type & kinds)
             gameCards[n++] = i;
     if (!t->n || !n) {
-        message_wait(0, NULL, COLOR_WARN, T(t->n ? T_TPL_NO_GAME_CARDS : T_TPL_EMPTY));
+        message_wait(0, NULL, COLOR_WARN, T(!t->n ? T_TPL_EMPTY : kinds == TYPE_VMC ? T_TPL_NO_VMCS : T_TPL_NO_GAME_CARDS));
         return;
     }
-    snprintf(s, sizeof(s), T(T_TPL_UPDATE_ASK), t->name);
+    snprintf(s, sizeof(s), T(kinds == TYPE_VMC ? T_TPL_UPDATE_VMCS_ASK : T_TPL_UPDATE_ASK), t->name);
     if (!confirm(s, T(T_TPL_UPDATE_NOTE), T_TPL_UPDATE_YES))
         return;
     find_active();
     cards_get(t, n, 1);
 }
 
-/* When the program opens: the game cards that lack saves of their templates and aren't settled (the card the device
- * made for a new game is one). Said once, with the three things to do about it: put them there now, later, or never
- * for those cards */
+/* When the program opens: the game cards and OPL VMCs that lack saves of their templates and aren't settled (the card
+ * the device made for a new game, or a new VMC, is one). Said once, with the three things to do about it: put them
+ * there now, later, or never for those cards */
 int templates_startup(void)
 {
     char s[300], names[200] = "";
-    int i, n;
+    int i, n, gotKinds;
     u32 b;
     if (!templates_in_use())
         return 0;
     templates_scan();
-    if (!(n = cards_lacking(NULL, 0)))
+    if (!(n = cards_lacking(NULL, 0, TYPE_GAMEID | TYPE_VMC)))
         return 0;
-    for (i = 0; i < n && i < 3; i++)   /* which ones: the first few, by their games */
-        snprintf(names + strlen(names), sizeof(names) - strlen(names), "%s%s", i ? ", " : "", game_of(&cards[gameCards[i]]));
+    gotKinds = list_kinds(n);
+    for (i = 0; i < n && i < 3; i++) {   /* which ones: the first few, by their games or VMC names */
+        const card_t *c = &cards[gameCards[i]];
+        snprintf(names + strlen(names), sizeof(names) - strlen(names), "%s%s", i ? ", " : "",
+                 c->type == TYPE_VMC ? c->base : game_of(c));
+    }
     if (n > 3)
         snprintf(names + strlen(names), sizeof(names) - strlen(names), "...");
-    log_msg("templates: %d game card(s) lack saves of their templates", n);
-    snprintf(s, sizeof(s), T(T_TPL_WARN), n);
+    log_msg("templates: %d %s lack saves of their templates", n,
+            gotKinds == TYPE_GAMEID ? "game card(s)" : gotKinds == TYPE_VMC ? "VMC(s)" : "card(s)");
+    snprintf(s, sizeof(s), T(gotKinds == TYPE_GAMEID ? T_TPL_WARN : gotKinds == TYPE_VMC ? T_TPL_WARN_VMC : T_TPL_WARN_BOTH), n);
     dlg_new(COLOR_TITLE, s);
     dlg_line(FONT_SMALL, COLOR_DIM, 0, names);
     dlg_buttons(BUTTON_CIRCLE, T_LATER, BUTTON_CROSS, T_TPL_APPLY);
@@ -468,7 +497,7 @@ int templates_startup(void)
     return n;
 }
 
-/* a template's options: is any game card it is for settled (with its saves, or by the user's "Don't warn")? */
+/* a template's options: is any card it is for settled (with its saves, or by the user's "Don't warn")? */
 static int settled_any(const template_t *t)
 {
     int i;
@@ -478,63 +507,77 @@ static int settled_any(const template_t *t)
     return 0;
 }
 
-/* "Re-enable warnings": what is settled about the game cards the template is for is let go of, and they are looked
- * into at once: the warning of the start, for the ones that lack saves of their templates. The template that was
- * open is the same one after it (template_scan doesn't move it) */
+/* "Re-enable warnings": what is settled about the cards the template is for is let go of, and they are looked into at
+ * once: the warning of the start, for the ones that lack saves of their templates. The template that was open is the
+ * same one after it (template_scan doesn't move it) */
 static void warn_again(const template_t *t)
 {
     char name[TPL_NAME + 1];
-    int i;
+    int i, kinds = 0;
     snprintf(name, sizeof(name), "%s", t->name);
     for (i = 0; i < nCards; i++)
-        if (card_of(t, &cards[i]))
+        if (card_of(t, &cards[i])) {
+            kinds |= cards[i].type;
             templates_unsettle(cards[i].id);
+        }
     templates_save();
-    message(0, NULL, COLOR_TEXT, T(T_TPL_CHECKING));
+    message(0, NULL, COLOR_TEXT,
+            T(kinds == TYPE_VMC ? T_TPL_CHECKING_VMCS : kinds == TYPE_GAMEID ? T_TPL_CHECKING : T_TPL_CHECKING_ALL));
     if (!templates_startup())
-        message_wait(0, NULL, COLOR_OK, T(T_TPL_GAMES_NONE));
+        message_wait(0, NULL, COLOR_OK,
+                     T(kinds == TYPE_VMC ? T_TPL_VMCS_NONE : kinds == TYPE_GAMEID ? T_TPL_GAMES_NONE : T_TPL_BOTH_NONE));
     tplOpen = template_find(name);
 }
 
-/* After a game, with nobody at the controller (the automatic sync): the game cards about to be sent get the saves
- * they lack of their templates, each in its own file. The game's card isn't the one in the device by then: OPL has it
- * back on the BootCard, or on the card from before the game. A card's file is only written when that is sure: the
- * card the device is on is known, the PS2 sees in the slot the root folder that card's file has, and this card's
- * file has another. Any doubt leaves the card as it is, for the warning when the program is next opened. Nothing
- * here may hold the way back to OPL: whatever goes wrong is only logged.
+/* After a game, with nobody at the controller (the automatic sync): the game cards and OPL VMCs about to be sent get
+ * the saves they lack of their templates, each in its own file. A game card isn't the one in the device by then: OPL
+ * has it back on the BootCard, or on the card from before the game. A game card's file is only written when that is
+ * sure: the card the device is on is known, the PS2 sees in the slot the root folder that card's file has, and this
+ * card's file has another. An OPL VMC is never in the device's slot, so it doesn't depend on active_sure. Any doubt
+ * leaves a card as it is, for the warning when the program is next opened. Nothing here may hold the way back to OPL:
+ * whatever goes wrong is only logged.
  * alone = IGR with no sync to do (turned off, or no Google account): the templates are still put in, into the game
- * cards that are new or changed. The cards weren't read for a sync then: only the ones templates may be for are */
+ * cards and OPL VMCs that are new or changed. The cards weren't read for a sync then: only the ones templates may be
+ * for are */
 int templates_wanted(void) { return !cfg.no_tpl_after_game && templates_in_use(); }
 
 void templates_after_game(int alone)
 {
     const template_t *list[TPL_MAX];
     char seen[65], file[65];
-    int i, k, n = 0, count, put, total, r, changed = 0;
+    int i, k, n = 0, count, put, total, r, changed = 0, needActive = 0, hasVmc = 0, sure = 0;
     if (!templates_wanted())
         return;
     templates_scan();
     for (i = 0; i < nCards; i++) {
         card_t *c = &cards[i];
-        if (c->type != TYPE_GAMEID || !templates_of_game(c->folder, list) || templates_settled(c->id, c->folder))
+        if ((c->type != TYPE_GAMEID && c->type != TYPE_VMC) || !templates_of_game(c->folder, list) ||
+            templates_settled(c->id, c->folder))
             continue;
         if (alone)
             cards_recheck(c);
-        if (alone ? c->status == ST_NEW || c->status == ST_CHANGED : is_selected(c, 0))
+        if (alone ? c->status == ST_NEW || c->status == ST_CHANGED : is_selected(c, 0)) {
             gameCards[n++] = i;
+            needActive |= c->type == TYPE_GAMEID;
+            hasVmc |= c->type == TYPE_VMC;
+        }
     }
     if (!n)
         return;
-    find_active();
-    if (!active_sure(seen)) {
-        log_msg("templates: after the game, %d card(s) left as they are: which card the device is on isn't sure", n);
-        return;
+    if (needActive) {
+        find_active();
+        sure = active_sure(seen);
+        if (!sure)
+            log_msg("templates: after the game, %d card(s) left as they are: which card the device is on isn't sure", n);
     }
+    if (!sure && !hasVmc)
+        return;
     message(COLOR_TITLE, T(T_IGR_TITLE), COLOR_DIM, T(T_TPL_APPLYING));
     for (i = 0; i < n; i++) {
         card_t *c = &cards[gameCards[i]];
-        if (mcfs_root_signature(c->path, file) != 0 || !strcmp(seen, file)) {
-            log_msg("templates: after the game, %s left as it is: it may be the card in the device", c->id);
+        if (c->type != TYPE_VMC && (!sure || mcfs_root_signature(c->path, file) != 0 || !strcmp(seen, file))) {
+            if (sure)
+                log_msg("templates: after the game, %s left as it is: it may be the card in the device", c->id);
             continue;
         }
         count = templates_of_game(c->folder, list);
@@ -554,13 +597,13 @@ void templates_after_game(int alone)
         templates_save();
 }
 
-/* A game card made for a save (a copy's, a move's or an import's "New card"): the saves of its templates go into it
- * too, as into a card the device made for a new game, and it is settled */
+/* A game card or OPL VMC made in SD2Cloud: the saves of its templates go into it too, as into a card the device made
+ * for a new game, and it is settled */
 void templates_new_card(card_t *c, int show)
 {
     const template_t *list[TPL_MAX];
     int k, count, put, total = 0, r = MCFS_OK;
-    if (!c || c->type != TYPE_GAMEID || !templates_in_use())
+    if (!c || (c->type != TYPE_GAMEID && c->type != TYPE_VMC) || !templates_in_use())
         return;
     templates_scan();
     if (!(count = templates_of_game(c->folder, list)))
@@ -595,7 +638,7 @@ static void template_toggle_main(template_t *t)
         return;
     snprintf(s, sizeof(s), T(T_TPL_MAIN_NOW), t->name);
     message_wait(0, NULL, COLOR_OK, s);
-    template_to_game_cards(t, 1, 0);
+    template_to_cards(t, 1, 0, TYPE_GAMEID | TYPE_VMC);
 }
 
 /* -------- a list whose rows are marked, the selected row's card drawn big on the right: the games a template is for
@@ -755,7 +798,7 @@ static void template_games_screen(template_t *t)
     if (templates_save() != 0)
         message_wait(0, NULL, COLOR_ERROR, T(T_ERR_MC_WRITE));
     else if (template_games(t))   /* the cards of those games that lack it: offered now */
-        template_to_game_cards(t, 1, 1);
+        template_to_cards(t, 1, 1, TYPE_GAMEID);
 }
 
 /* -------- the cards a template goes into, marked one by one */
@@ -800,8 +843,9 @@ static const char *pick_text(int i, char *buf)
     return buf;
 }
 
-/* "Select cards": the cards marked, START puts the template into them (asked first) */
-static void template_pick_cards(template_t *t)
+/* "Select cards": the cards marked, START puts the template into them (replace = 0: only the saves each card lacks;
+ * replace = 1: updates the saves of the template each card already has), asked first */
+static void template_pick_cards(template_t *t, int replace)
 {
     char s[300], f[100];
     int i, k, n = 0;
@@ -829,34 +873,73 @@ static void template_pick_cards(template_t *t)
     ml.on = pick_on;
     ml.set = pick_set;
     ml.count = pick_count;
-    ml_new(n, T_TPL_PICK_CARDS, T_TPL_APPLY);
+    ml_new(n, T_TPL_PICK_CARDS, replace ? T_TPL_UPDATE_YES : T_TPL_APPLY);
     while (mark_list()) {   /* (circle on the question: back to the list, as it was) */
-        snprintf(s, sizeof(s), T(T_TPL_PICK_ASK), t->name);
-        snprintf(f, sizeof(f), T(T_PICKED_N), pk.marked);
-        if (!confirm(s, f, T_TPL_APPLY))
-            continue;
+        snprintf(s, sizeof(s), T(replace ? T_TPL_UPDATE_PICK_ASK : T_TPL_PICK_ASK), t->name);
+        if (replace) {
+            if (!confirm(s, T(T_TPL_UPDATE_NOTE), T_TPL_UPDATE_YES))
+                continue;
+        } else {
+            snprintf(f, sizeof(f), T(T_PICKED_N), pk.marked);
+            if (!confirm(s, f, T_TPL_APPLY))
+                continue;
+        }
         for (i = k = 0; i < ml.n; i++)
             if (pk.on[i])
                 gameCards[k++] = pk.card[i];
         find_active();
-        cards_get(t, k, 0);
+        cards_get(t, k, replace);
         return;
     }
 }
 
-/* "Apply template...": to every game card, to the cards the user marks, or only bringing up to date, on the game
- * cards, the saves of the template they already have. Circle in any of the three comes back here */
+/* "Update existing saves": on every game card, on every OPL VMC, or on the cards the user marks */
+static void template_update_menu(template_t *t)
+{
+    enum { UP_GAMES, UP_VMCS, UP_PICK };
+    const char *items[3];
+    int id[3], n = 0, k = 0;
+    if (!t->n) {
+        message_wait(0, NULL, COLOR_WARN, T(T_TPL_EMPTY));
+        return;
+    }
+    if (!standalone)
+        items[n] = T(T_TPL_ALL_CARDS), id[n++] = UP_GAMES;
+    if (has_kind(TYPE_VMC))
+        items[n] = T(T_TPL_ALL_VMCS), id[n++] = UP_VMCS;
+    items[n] = T(T_TPL_PICK_CARDS), id[n++] = UP_PICK;
+    while ((k = choose(T(T_TPL_UPDATE), items, n, k < n ? k : 0)) >= 0) {
+        if (id[k] == UP_GAMES)
+            template_update_kind(t, TYPE_GAMEID);
+        else if (id[k] == UP_VMCS)
+            template_update_kind(t, TYPE_VMC);
+        else
+            template_pick_cards(t, 1);
+    }
+}
+
+/* "Apply template...": to every game card, to every OPL VMC, to the cards the user marks, or only bringing up to date
+ * the saves of the template the cards already have. Circle in any of them comes back here */
 static void template_apply_menu(template_t *t)
 {
-    const char *items[3] = {T(T_TPL_ALL_CARDS), T(T_TPL_PICK_CARDS), T(T_TPL_UPDATE)};
-    int k = 0;
-    while ((k = choose(T(T_TPL_APPLY_TITLE), items, 3, k)) >= 0) {
-        if (k == 0)
-            template_to_game_cards(t, 0, 0);
-        else if (k == 1)
-            template_pick_cards(t);
+    enum { AP_GAMES, AP_VMCS, AP_PICK, AP_UPDATE };
+    const char *items[4];
+    int id[4], n = 0, k = 0;
+    if (!standalone)
+        items[n] = T(T_TPL_ALL_CARDS), id[n++] = AP_GAMES;
+    if (has_kind(TYPE_VMC))
+        items[n] = T(T_TPL_ALL_VMCS), id[n++] = AP_VMCS;
+    items[n] = T(T_TPL_PICK_CARDS), id[n++] = AP_PICK;
+    items[n] = T(T_TPL_UPDATE), id[n++] = AP_UPDATE;
+    while ((k = choose(T(T_TPL_APPLY_TITLE), items, n, k < n ? k : 0)) >= 0) {
+        if (id[k] == AP_GAMES)
+            template_to_cards(t, 0, 0, TYPE_GAMEID);
+        else if (id[k] == AP_VMCS)
+            template_to_cards(t, 0, 0, TYPE_VMC);
+        else if (id[k] == AP_PICK)
+            template_pick_cards(t, 0);
         else
-            template_update_cards(t);
+            template_update_menu(t);
     }
 }
 
@@ -926,7 +1009,7 @@ static int template_options(void)
         items[n] = T(T_TPL_APPLY_MENU), id[n++] = OPT_APPLY;
         if (settled_any(tplOpen))   /* ("Don't warn" was said of some of its cards, or they have its saves) */
             items[n] = T(T_TPL_WARN_AGAIN), id[n++] = OPT_WARN;
-        if (!isMain)   /* (the main one is every game's already) */
+        if (!isMain && !standalone)   /* (the main one is every game's already; standalone has no game cards) */
             items[n] = T(T_TPL_GAMES), id[n++] = OPT_GAMES;
         items[n] = T(T_TPL_RENAME), id[n++] = OPT_RENAME;
         items[n] = T(T_TPL_DELETE), id[n++] = OPT_DELETE;
