@@ -449,6 +449,8 @@ abre uma página, O volta, e START sai dos ajustes de qualquer página.
 - Atualizações: Verificar atualizações (procura uma versão nova na hora e, se houver, oferece a atualização) e
   Canal de atualização: Estável (as versões lançadas) ou Beta (veja ATUALIZAÇÃO).
 - Idioma.
+- Modo de vídeo: Automático (a região do console), NTSC (480i), PAL (576i) ou 480p (progressivo). Ao trocar, o
+  SD2Cloud pede confirmação em 10 segundos e volta automaticamente ao modo anterior se você não confirmar.
 - Sobre o SD2Cloud: versão, créditos e licenças.
 As alterações são salvas no sd2cloud.ini, que também pode ser editado no PC.
 

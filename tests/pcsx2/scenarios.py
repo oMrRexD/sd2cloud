@@ -217,7 +217,13 @@ SCENARIOS = [
     {"name": "memcard-paste-list", "what": "a save marked on a card, pasted with START on the Memory Card in the list of "
      "cards", "cards": CARDS, "memcard": "memcard.ps2", "script": "XXXO>>>DDDSXXC"},
     {"name": "settings", "what": "settings changed in their pages (Google Drive: how many backups are kept, their format, the backup by save, the Library on Drive; the language) and About",
-     "cards": CARDS, "script": "SDXDXDXDXDXDXDXXDXDXXODDDDXUXDXOOC"},
+     "cards": CARDS, "script": "SDXDXDXDXDXDXDXXDXDXXODDDDXUXDDXOOC"},
+    {"name": "settings-video-ntsc", "what": "video mode switched to NTSC (480i) and confirmed",
+     "cards": CARDS, "script": "SDDDDDDXDXXOC"},
+    {"name": "settings-video-pal-revert", "what": "video mode switched to PAL (576i) and reverted with circle",
+     "cards": CARDS, "script": "SDDDDDDXDDXOOC"},
+    {"name": "settings-video-480p", "what": "video mode switched to 480p progressive and confirmed",
+     "cards": CARDS, "script": "SDDDDDDXDDDXXOC"},
     # (the move of the backups on Drive to its second layout, offered at startup as to a user of the first, script "m":
     # agreed to, moved dry, PCSX2 having no Google account; or declined: not asked again, and kept in the settings)
     {"name": "drive-move", "what": "the move to the second layout on Drive, offered at startup and agreed to",

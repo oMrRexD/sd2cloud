@@ -12,7 +12,7 @@ static void helper_install_now(int doneTitle);
 
 
 enum { SET_SYNC_ALL, SET_AUTO_SYNC, SET_HELPER, SET_IGR_RETURN, SET_DEVICE, SET_CARD_SIZE, SET_VMC_FOLDERS, SET_LANGUAGE,
-       SET_KEEP, SET_SAVE_BACKUP, SET_LIBRARY_DRIVE, SET_FORMAT, SET_UPDATES, SET_CHANNEL, SET_ACCOUNT, SET_ABOUT,
+       SET_VIDEO, SET_KEEP, SET_SAVE_BACKUP, SET_LIBRARY_DRIVE, SET_FORMAT, SET_UPDATES, SET_CHANNEL, SET_ACCOUNT, SET_ABOUT,
        SET_DRIVE_LAYOUT, SET_SAFETY,
        /* the groups: a row of the first page, each opening its own */
        SET_G_DRIVE, SET_G_AUTO, SET_G_CARDS, SET_G_UPDATES, SET_MAX };
@@ -45,6 +45,14 @@ static void set_item(int *i, int id, const char *label, const char *value)
     snprintf(st.value[*i], sizeof(st.value[0]), "%s", value);
     fit(FONT_TEXT, st.value[*i], sizeof(st.value[0]), 200);
     (*i)++;
+}
+
+static const char *const videoKeys[4] = {"auto", "ntsc", "pal", "480p"};
+
+static const char *video_name(int mode)
+{
+    return mode == VIDEO_NTSC ? T(T_VIDEO_NTSC) : mode == VIDEO_PAL ? T(T_VIDEO_PAL)
+           : mode == VIDEO_480P ? T(T_VIDEO_480P) : T(T_AUTO);
 }
 
 static void build_settings(void)
@@ -106,6 +114,7 @@ static void build_settings(void)
         set_item(&i, SET_G_UPDATES, T(T_SET_G_UPDATES), updateAvailable ? v : cfg.beta ? "Beta" : T(T_CHANNEL_STABLE));
         set_item(&i, SET_LANGUAGE, T(T_SET_LANGUAGE), i18n_find(cfg.language) >= 0 ? i18n_name(i18n_find(cfg.language))
                                                                                          : T(T_AUTO));
+        set_item(&i, SET_VIDEO, T(T_SET_VIDEO), video_name(cfg.video));
 #ifdef BETA_BUILD
         set_item(&i, SET_ABOUT, T(T_SET_ABOUT), "v" APP_VERSION " beta");
 #else
@@ -653,6 +662,58 @@ static void pick_language(void)
     ui_unlock();
 }
 
+/* waits up to 10 seconds for the user to confirm the new video mode (X = keep, O or timeout = revert) */
+static int confirm_video(void)
+{
+    char t[120];
+    int left;
+    for (left = 10; left > 0; left--) {
+        u32 b;
+        snprintf(t, sizeof(t), T(T_VIDEO_KEEP_LEFT), left);
+        dlg_new(COLOR_TITLE, T(T_VIDEO_KEEP_ASK));
+        dlg_line(FONT_TEXT, COLOR_TEXT, 0, t);
+        dlg_buttons(BUTTON_CIRCLE, T_VIDEO_REVERT, BUTTON_CROSS, T_VIDEO_KEEP);
+        dlg_show();
+#ifdef DEBUG_BUILD
+        if (debug_has_script())
+            b = wait_button(PAD_CROSS | PAD_CIRCLE, 0);
+        else
+#endif
+            b = wait_nav_ms(PAD_CROSS | PAD_CIRCLE, 1000);
+        if (b & PAD_CROSS) {
+            sound_play(SND_CONFIRM);
+            return 1;
+        }
+        if (b & PAD_CIRCLE) {
+            sound_play(SND_BACK);
+            return 0;
+        }
+    }
+    sound_play(SND_BACK);
+    return 0;
+}
+
+static void pick_video(void)
+{
+    static const char *items[4];
+    int k, old = cfg.video;
+    for (k = 0; k < 4; k++)
+        items[k] = video_name(k);
+    if ((k = choose(T(T_SET_VIDEO), items, 4, cfg.video)) < 0 || k == cfg.video)
+        return;
+    ui_video_set(k);
+    W = ui_width();
+    H = ui_height();
+    if (confirm_video()) {
+        cfg.video = k;
+        config_set("general", "video", videoKeys[k]);
+        return;
+    }
+    ui_video_set(old);
+    W = ui_width();
+    H = ui_height();
+}
+
 static void pick_keep(void)
 {
     static const int values[6] = {3, 5, 10, 20, 50, 0};
@@ -872,6 +933,9 @@ void settings_screen(void)
             break;
         case SET_LANGUAGE:
             pick_language();
+            break;
+        case SET_VIDEO:
+            pick_video();
             break;
         case SET_KEEP:
             pick_keep();

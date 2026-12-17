@@ -358,6 +358,22 @@ T_NONE_PENDING = Ожидающих нет
 T_SET_IGR_RETURN = Выход из IGR
 # One line. English: Language
 T_SET_LANGUAGE = Язык
+# One line. English: Video mode
+T_SET_VIDEO = Видеорежим
+# One line. English: NTSC (480i)
+T_VIDEO_NTSC = NTSC (480i)
+# One line. English: PAL (576i)
+T_VIDEO_PAL = PAL (576i)
+# One line. English: 480p
+T_VIDEO_480P = 480p
+# Up to 2 lines. English: Keep this video mode?
+T_VIDEO_KEEP_ASK = Оставить этот видеорежим?
+# Up to 2 lines. English: Returning to the previous mode in %d s.
+T_VIDEO_KEEP_LEFT = Возврат к прежнему режиму через %d с.
+# Up to 3 lines. English: Keep
+T_VIDEO_KEEP = Оставить
+# Up to 3 lines. English: Revert
+T_VIDEO_REVERT = Вернуть
 # One line. English: Backups kept per card
 T_SET_KEEP = Хранить копий на карту
 # One line. English: Backup format

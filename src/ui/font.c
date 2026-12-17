@@ -394,3 +394,15 @@ int font_has(unsigned int code)
     return nfonts && (FT_Get_Char_Index(fonts[0]->face, code) || (fonts[0]->ja && FT_Get_Char_Index(fonts[0]->ja, code)));
 }
 int font_line(int id) { return id >= 0 && id < nfonts ? fonts[id]->line : 0; }
+
+void font_vram_reset(void)
+{
+    GSGLOBAL *gs = ui_gs_global();
+    int i, k;
+    for (i = 0; i < nfonts; i++)
+        for (k = 0; k < fonts[i]->natlases; k++) {
+            gsKit_TexManager_free(gs, &fonts[i]->atlases[k]->tex);
+            fonts[i]->atlases[k]->tex.Vram = 0;
+            fonts[i]->atlases[k]->tex.VramClut = 0;
+        }
+}

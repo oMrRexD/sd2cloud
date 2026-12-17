@@ -31,7 +31,8 @@ enum {
 /* images (the PNGs in assets) */
 enum { IMG_SPACE, IMG_GLOW, IMG_BUTTONS, IMG_CARD, IMG_MINICARD, IMG_COUNT };
 
-int ui_init(void);                 /* 0 = ok; starts the drawing thread (a black screen until the first scene) */
+int ui_init(int video);            /* 0 = ok; starts the drawing thread (a black screen until the first scene) */
+void ui_video_set(int video);      /* switches the video mode live (VIDEO_* in config.h) */
 void ui_end(void);                 /* stops the drawing thread */
 #ifdef DEBUG_BUILD
 void ui_abort(void);               /* the same without waiting for the frame being drawn (the rescue, in system.c) */

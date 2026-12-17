@@ -39,6 +39,7 @@ icon_t *icon_make_memcard(void);   /* the console's own memory card (assets/memc
 /* a plain blue cube: what the PS2 browser shows for a save whose icon it can't read, and so does SD2Cloud */
 icon_t *icon_make_cube(void);
 void icon_free(icon_t *ic);       /* with the screen locked when it may be on screen */
+void icon_vram_reset(void);       /* drops kept models from gsKit's texture manager (before a video mode switch) */
 /* draws it in a square of side size centered on (cx, cy), seen from above like in the PS2 browser: turning and
  * animated at t seconds, or still and facing the front with t < 0 */
 void icon_draw(icon_t *ic, float cx, float cy, float size, float t);

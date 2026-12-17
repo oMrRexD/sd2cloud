@@ -424,6 +424,8 @@ page, O goes back, and START leaves the settings from any page.
 - Updates: Check for updates (looks for a new version right away and, if there is one, offers to update) and
   Update channel: Stable (the released versions) or Beta (see UPDATING).
 - Language.
+- Video mode: Automatic (the console's region), NTSC (480i), PAL (576i) or 480p (progressive). After switching,
+  SD2Cloud asks to confirm within 10 seconds and reverts automatically if you don't.
 - About SD2Cloud: version, credits and licenses.
 Changes are saved to sd2cloud.ini, which you can also edit on a PC.
 

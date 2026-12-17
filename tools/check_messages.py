@@ -174,7 +174,9 @@ PLACE = {
     # kept has more room: its values are a number or "No limit"
     "T_SET_SYNC_ALL": ("text", 270, 1), "T_HELPER_TITLE": ("text", 270, 1), "T_SET_IGR_RETURN": ("text", 270, 1),
     "T_IGR_TITLE": ("text", 270, 1), "T_SYNC_ON": ("text", 200, 1), "T_SYNC_OFF": ("text", 200, 1),
-    "T_SET_LANGUAGE": ("text", 270, 1), "T_SET_KEEP": ("text", 290, 1), "T_SET_FORMAT": ("text", 270, 1),
+    "T_SET_LANGUAGE": ("text", 270, 1), "T_SET_VIDEO": ("text", 270, 1), "T_VIDEO_NTSC": ("text", 200, 1),
+    "T_VIDEO_PAL": ("text", 200, 1), "T_VIDEO_480P": ("text", 200, 1), "T_VIDEO_KEEP_ASK": ("text", DIALOG, 2),
+    "T_VIDEO_KEEP_LEFT": ("text", DIALOG, 2), "T_SET_KEEP": ("text", 290, 1), "T_SET_FORMAT": ("text", 270, 1),
     "T_SET_UPDATES": ("text", 270, 1), "T_SET_DEVICE": ("text", 270, 1), "T_SORT_BY": ("text", 140, 1), "T_REPEATED": ("text", 140, 1), "T_SORT_NEWEST": ("text", 170, 1), "T_SORT_OLDEST": ("text", 170, 1), "T_SORT_NAME": ("text", 170, 1), "T_REPEATED_HIDDEN": ("text", 170, 1), "T_REPEATED_SHOWN": ("text", 170, 1), "T_DEVICE_ASK": ("text", 320, 1), "T_SET_ACCOUNT": ("text", 270, 1), "T_SET_ABOUT": ("text", 270, 1),
     "T_MENU_UPDATE": ("text", 440, 1), "T_PENDING_N": ("text", 200, 1), "T_NONE_PENDING": ("text", 200, 1), "T_UPDATE_AVAILABLE": ("text", 200, 1),
     "T_HELPER_NOT_INSTALLED": ("text", 200, 1), "T_ACCOUNT_OFF": ("text", 200, 1),

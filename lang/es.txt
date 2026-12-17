@@ -358,6 +358,22 @@ T_NONE_PENDING = Todas sincronizadas
 T_SET_IGR_RETURN = Salida del IGR
 # One line. English: Language
 T_SET_LANGUAGE = Idioma
+# One line. English: Video mode
+T_SET_VIDEO = Modo de video
+# One line. English: NTSC (480i)
+T_VIDEO_NTSC = NTSC (480i)
+# One line. English: PAL (576i)
+T_VIDEO_PAL = PAL (576i)
+# One line. English: 480p
+T_VIDEO_480P = 480p
+# Up to 2 lines. English: Keep this video mode?
+T_VIDEO_KEEP_ASK = ¿Mantener este modo de video?
+# Up to 2 lines. English: Returning to the previous mode in %d s.
+T_VIDEO_KEEP_LEFT = Volviendo al modo anterior en %d s.
+# Up to 3 lines. English: Keep
+T_VIDEO_KEEP = Mantener
+# Up to 3 lines. English: Revert
+T_VIDEO_REVERT = Revertir
 # One line. English: Backups kept per card
 T_SET_KEEP = Copias conservadas por tarjeta
 # One line. English: Backup format

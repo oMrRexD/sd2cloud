@@ -362,6 +362,22 @@ T_SET_IGR_RETURN = IGR path
 # One line.
 T_SET_LANGUAGE = Language
 # One line.
+T_SET_VIDEO = Video mode
+# One line.
+T_VIDEO_NTSC = NTSC (480i)
+# One line.
+T_VIDEO_PAL = PAL (576i)
+# One line.
+T_VIDEO_480P = 480p
+# Up to 2 lines.
+T_VIDEO_KEEP_ASK = Keep this video mode?
+# Up to 2 lines.
+T_VIDEO_KEEP_LEFT = Returning to the previous mode in %d s.
+# Up to 3 lines.
+T_VIDEO_KEEP = Keep
+# Up to 3 lines.
+T_VIDEO_REVERT = Revert
+# One line.
 T_SET_KEEP = Backups kept per card
 # One line.
 T_SET_FORMAT = Backup format

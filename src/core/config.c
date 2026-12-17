@@ -33,6 +33,9 @@ static void on_config(const char *s, const char *k, const char *v, void *u)
     (void)u;
     if (!strcasecmp(s, "general")) {
         if (!strcasecmp(k, "language")) COPY(cfg.language, v);
+        else if (!strcasecmp(k, "video"))
+            cfg.video = !strcasecmp(v, "ntsc") ? VIDEO_NTSC : !strcasecmp(v, "pal") ? VIDEO_PAL
+                        : !strcasecmp(v, "480p") ? VIDEO_480P : VIDEO_AUTO;
         else if (!strcasecmp(k, "device")) COPY(cfg.device, v);
         else if (!strcasecmp(k, "ask_connect")) cfg.no_ask_connect = !strcasecmp(v, "no");
         else if (!strcasecmp(k, "drive_folder") && *v && !strpbrk(v, "'\"\\")) {

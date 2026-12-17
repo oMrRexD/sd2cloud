@@ -98,7 +98,7 @@ int main(int argc, char *argv[])
             config_set("app", "app_version", APP_VERSION);
         }
     }
-    if ((r = ui_init()) != 0) {
+    if ((r = ui_init(cfg.video)) != 0) {
         log_msg("ui_init failed (%d)", r);
         go_osd();
     }

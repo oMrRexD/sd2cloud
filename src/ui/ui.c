@@ -19,6 +19,7 @@
 #ifdef DEBUG_BUILD
 #include <screenshot.h>
 #endif
+#include "config.h"
 #include "font.h"
 #include "ui.h"
 #include "qrcodegen.h"
@@ -27,6 +28,7 @@
 void log_msg(const char *fmt, ...);
 u64 now_ms(void);
 int pad_circle_confirms(void);
+void icon_vram_reset(void);
 
 static GSGLOBAL *gs;
 static int alpha = 0x80;
@@ -82,7 +84,7 @@ void ui_flush(void) { gsKit_queue_exec(gs); }
 
 extern void *_gp;
 static int vsyncSema = -1, lockSema = -1, drawThread = -1, vsyncHandler = -1;
-static volatile int drawStop, drawDone;
+static volatile int drawStop, drawDone, videoPending = -1;
 static void (*volatile sceneFn)(float t);
 static void (*volatile coverFn)(float t);   /* (ui_cover) */
 static void (*volatile overFn)(void);       /* (ui_over) */
@@ -118,13 +120,76 @@ static void show_buffer(int buffer)
 
 static void anti_flicker_on(void)
 {
-    if (gs->Interlace != GS_INTERLACED || gs->Field != GS_FIELD)
+    antiFlicker = 0;
+    if (gs->Interlace != GS_INTERLACED || gs->Field != GS_FIELD) {
+        GS_SET_PMODE(0, 1, 1, 0, 0, 0x80);   /* progressive: read circuit 2 only */
         return;
+    }
     antiFlicker = 1;
     GS_SET_DISPLAY1(gs->StartX + gs->StartXOffset, gs->StartY + gs->StartYOffset, gs->MagH, gs->MagV, gs->DW - 1, gs->DH - 1);
     show_buffer(0);
     /* both circuits on; the output = circuit 1 x ALP + circuit 2 x (1 - ALP), with ALP = 0x80 (half) */
     GS_SET_PMODE(1, 1, 1, 0, 0, 0x80);
+}
+
+static const char *video_label(int video)
+{
+    return video == VIDEO_NTSC ? "ntsc" : video == VIDEO_PAL ? "pal" : video == VIDEO_480P ? "480p" : "auto";
+}
+
+/* configures gsGlobal for the requested video mode (VIDEO_AUTO follows the console's own signal) */
+static void set_video_fields(int video)
+{
+    short native = gsKit_detect_signal();
+    if (video == VIDEO_NTSC || (video == VIDEO_AUTO && native != GS_MODE_PAL)) {
+        gs->Mode = GS_MODE_NTSC;
+        gs->Interlace = GS_INTERLACED;
+        gs->Field = GS_FIELD;
+        gs->Width = 640;
+        gs->Height = 448;
+    } else if (video == VIDEO_PAL || video == VIDEO_AUTO) {
+        gs->Mode = GS_MODE_PAL;
+        gs->Interlace = GS_INTERLACED;
+        gs->Field = GS_FIELD;
+        gs->Width = 640;
+        gs->Height = 512;
+    } else {   /* VIDEO_480P */
+        gs->Mode = GS_MODE_DTV_480P;
+        gs->Interlace = GS_NONINTERLACED;
+        gs->Field = GS_FRAME;
+        gs->Width = 640;
+        gs->Height = 448;
+    }
+    gs->StartX = 0;
+    gs->StartY = 0;
+    gs->StartXOffset = 0;
+    gs->StartYOffset = 0;
+}
+
+/* switches video mode safely on the drawing thread: frees VRAM textures, reinitializes the GS and TexManager */
+static void apply_video(int video)
+{
+    int i;
+    for (i = 0; i < IMG_COUNT; i++) {
+        gsKit_TexManager_free(gs, &images[i]);
+        images[i].Vram = 0;
+        images[i].VramClut = 0;
+    }
+    font_vram_reset();
+    icon_vram_reset();
+    gsKit_vram_clear(gs);
+    set_video_fields(video);
+    gs->FirstFrame = GS_SETTING_ON;
+    gs->ActiveBuffer = 1;
+    gsKit_init_screen(gs);
+    gsKit_mode_switch(gs, GS_ONESHOT);
+    anti_flicker_on();
+    gsKit_set_test(gs, GS_ZTEST_OFF);
+    gsKit_set_clamp(gs, GS_CMODE_CLAMP);
+    ui_additive(0);
+    gsKit_TexManager_init(gs);
+    log_msg("video: %s (%dx%d, %s)", video_label(video), gs->Width, gs->Height,
+            gs->Interlace == GS_INTERLACED ? "interlaced" : "progressive");
 }
 
 /* gsKit_sync_flip without its wait (the vblank was already waited for) */
@@ -164,6 +229,10 @@ static void draw_loop(void *arg)
         void (*fn)(float);
         u64 t0, spent, start;
         WaitSema(lockSema);
+        if (videoPending >= 0) {
+            apply_video(videoPending);
+            videoPending = -1;
+        }
         t0 = now_ms();
         alpha = 0x80;
         ui_additive(0);
@@ -293,7 +362,7 @@ static int load_images(void)
     return 0;
 }
 
-int ui_init(void)
+int ui_init(int video)
 {
     ee_thread_t th;
     ee_thread_status_t me;
@@ -303,6 +372,7 @@ int ui_init(void)
     gs = gsKit_init_global();
     if (!gs)
         return -1;
+    set_video_fields(video);
     gs->PSM = GS_PSM_CT24;
     gs->PSMZ = GS_PSMZ_16S;
     gs->ZBuffering = GS_SETTING_ON;   /* only the 3D icons test it (icon.c); everything 2D draws over anything */
@@ -347,14 +417,24 @@ int ui_init(void)
     drawStop = drawDone = 0;
     if ((drawThread = CreateThread(&th)) < 0)
         return -6;
-    log_msg("drawing thread: priority %d (main thread %d); screen %dx%d, %s, anti-flicker %s", th.initial_priority,
-            me.current_priority, gs->Width, gs->Height, gs->Interlace == GS_INTERLACED ? "interlaced" : "progressive",
-            antiFlicker ? "on" : "off");
+    log_msg("drawing thread: priority %d (main thread %d); screen %dx%d, %s (%s), DW=%d DH=%d Mag=%dx%d Start=%d,%d, anti-flicker %s",
+            th.initial_priority, me.current_priority, gs->Width, gs->Height,
+            gs->Interlace == GS_INTERLACED ? "interlaced" : "progressive", video_label(video), gs->DW, gs->DH,
+            gs->MagH, gs->MagV, gs->StartX, gs->StartY, antiFlicker ? "on" : "off");
 #ifdef DEBUG_BUILD
     log_msg("semaphores: the frame's %d, the screen's lock %d", vsyncSema, lockSema);
 #endif
     StartThread(drawThread, NULL);
     return 0;
+}
+
+void ui_video_set(int video)
+{
+    if (!gs || drawThread < 0)
+        return;
+    videoPending = video;
+    while (videoPending >= 0)
+        usleep(5000);
 }
 
 void ui_end(void)

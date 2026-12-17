@@ -44,6 +44,21 @@ static float lef(const unsigned char *p)
 
 static icon_t *cardModel[3];
 
+void icon_vram_reset(void)
+{
+    GSGLOBAL *gs = ui_gs_global();
+    int i;
+    for (i = 0; i < 3; i++) {
+        if (!cardModel[i])
+            continue;
+        gsKit_TexManager_free(gs, &cardModel[i]->gtex);
+        cardModel[i]->gtex.Vram = 0;
+        cardModel[i]->gtex.VramClut = 0;
+        free(cardModel[i]->still);
+        cardModel[i]->still = NULL;
+    }
+}
+
 void icon_free(icon_t *ic)
 {
     int i;

@@ -52,7 +52,7 @@ void look_space(void)
     float t = ui_clock();
     int i, prev = 0;
     /* the nebula drifts a little; the image is a bit larger than the screen so its edges never show */
-    ui_image(IMG_SPACE, -18 + 10 * sinf(t * 0.031f), -14 + 8 * cosf(t * 0.023f), 676, 476, 0xFFFFFF, 0x80);
+    ui_image(IMG_SPACE, -18 + 10 * sinf(t * 0.031f), -14 + 8 * cosf(t * 0.023f), 676, ui_height() + 28, 0xFFFFFF, 0x80);
     /* soft lights wandering slowly */
     ui_light(80 + 40 * sinf(t * 0.07f), 250 + 24 * cosf(t * 0.05f), 150, 110, 0x3A5AD8, 0x2C + (int)(10 * sinf(t * 0.4f)));
     ui_light(470 + 50 * sinf(t * 0.045f + 1), 262 + 30 * sinf(t * 0.037f), 170, 130, 0x4A62C8, 0x24);

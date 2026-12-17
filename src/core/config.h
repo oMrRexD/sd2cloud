@@ -15,6 +15,10 @@
 #define SORT_NEWEST 0
 #define SORT_OLDEST 1
 #define SORT_NAME   2
+#define VIDEO_AUTO  0
+#define VIDEO_NTSC  1
+#define VIDEO_PAL   2
+#define VIDEO_480P  3
 /* [vmc]: the OPL's VMC folders on other devices than the microSD (cards.c), one for each: its path from the device's
  * root ("/VMC"); on the hard disk's APA side, its partition first ("+OPL/VMC"); other, any folder as the PS2 names
  * it ("mass0:/VMC") */
@@ -22,6 +26,7 @@ enum { VMC_HDD, VMC_APA, VMC_MX4SIO, VMC_USB, VMC_OTHER, VMC_KEYS };
 extern const char *const vmcKeys[VMC_KEYS];
 typedef struct {
     char language[8];
+    int video;                   /* [general] video: VIDEO_AUTO (console region), VIDEO_NTSC, VIDEO_PAL, VIDEO_480P */
     char device[12];             /* [general] device = sd2psx or pro2: which device the microSD is in, when it has the
                                     cards of both and the device doesn't tell ("" = not asked yet) */
     char drive_folder[64];
