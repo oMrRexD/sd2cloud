@@ -1,4 +1,4 @@
-SD2Cloud 2.1
+SD2Cloud 2.2
 ============
 
 Manage and back up your PS2 memory cards, right on the console.

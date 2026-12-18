@@ -1,15 +1,16 @@
-# SD2Cloud v2.1
+# SD2Cloud v2.2
 
 **Manage and back up your PS2 memory cards, right on the console.**
 
-### What's new in 2.1
-- **After IGR, your choice.** While the automatic sync runs after a game, Triangle (**Exit**) picks what opens when it ends, this time only: another program of `APPS`, SD2Cloud itself, the PS2 Browser or **Turn off the PS2**. The sync goes on while you pick, the choice shows at the top right, and it also applies if the sync is cancelled. To turn the PS2 off after every sync, choose **Turn off the PS2** in Settings > Automatic sync > IGR path. Before the console turns off, SD2Cloud says so for 5 seconds, and Circle (**Don't turn off**) opens the program instead. The internal HDD is put to rest first.
-- **Turn off the PS2 from the main screen.** Circle (exit) now offers **Turn off the PS2** too, next to the programs and the PS2 Browser.
-- **Replace a save when copying, moving or importing.** A card that already has a save in the same folder no longer refuses the one you paste or import: SD2Cloud asks, showing when the one on the card and the new one were saved (in yellow when the one on the card is the newer), and X (**Replace**) puts the new one in its place. The old one is kept aside until the new one is written, and put back if it can't be. When other saves go too, Square (**Keep existing**) leaves the ones there and copies the rest.
-- **A card without room.** Pasting into a card without enough space now says how much is needed and how much is free, and offers a **New card** of their game (when the saves are all of one game) or the **Library**.
-- **Safety copies, now optional, and for saves too.** Settings > Cards > **Safety copies**, off unless you turn it on (in 2.0 the whole card was always copied). When on, SD2Cloud keeps a copy of a card before it is deleted, resized or has its saves moved, and a copy of a save before it is deleted or replaced. Tools > Safety copies lists them by date, says what each one is of, and puts one back (a save into the card you pick). The newest 10 copies of cards and 30 of saves are kept.
-- **The sd2psx's card in the Files tab.** With an sd2psx, the card it is using is in the Files tab too, as **Memory Card 1** (or 2, by its slot), next to the Memory Card in the other slot, with its picture and name. X opens it, as in the Cards tab. The Memory Card's row also shows its free space.
-- **Fixes.** Deleting a card inside a game's folder no longer jumps to another game's folder: the folder stays open, on the card that is left (when the last card goes, the folder next to it is shown). In Spanish, Russian and Ukrainian, the safety copies' note names the Tools screen the way the screen itself does.
+### What's new in 2.2
+- **Templates for OPL VMCs (#3).** **Tools > Templates** now covers OPL's virtual memory cards (`.bin`) just like Game ID cards — ideal for shared saves such as your network configuration (`BWNETCNF`):
+  - **Apply template > All OPL VMCs** applies missing template saves to every OPL VMC in batch.
+  - **Apply template > Update existing saves** now lets you choose **All game cards**, **All OPL VMCs**, or **Select cards** to overwrite only outdated copies of a template's saves without touching other saves.
+  - The default template checks on startup, auto-apply after a game via IGR (including without an sd2psx), and new VMCs created in SD2Cloud now cover OPL VMCs as well.
+  - Thanks to @carl0sjt for the suggestion.
+- **Video mode selection (#4).** New **Settings > Video mode** option (and `[general] video` in `sd2cloud.ini`) with **Automatic** (console region), **NTSC (480i)**, **PAL (576i)**, and **480p** (progressive). PAL users can now force NTSC (640x448 @ 60 Hz) or 480p so text is no longer squished vertically. Switching modes applies immediately and asks for confirmation within 10 seconds, reverting automatically if the display loses sync or you don't confirm. The background also fills the full 512-line height in PAL.
+  - Thanks to @rykotxet for reporting this and testing on a PAL PS2.
+- **Beta update check.** On beta builds, **Check for updates** now shows the installed beta commit (for example, `v2.2 beta ...`) instead of only the base version when already up to date.
 
 To update, use Settings > Updates > Check for updates, or extract the new zip over your installation (your settings are kept).
 
@@ -36,36 +37,37 @@ SD2Cloud runs on the PS2 itself and works with the memory cards on the microSD o
 - Marks the card the sd2psx is using and can make it take another one.
 - Imports `.psu` files into any card and exports any item of a card as a `.psu` (the Files tab).
 - Manages the regular Memory Cards in the console's slots (the Files tab), uploads them whole to Drive and restores them.
-- Keeps templates: sets of saves to put into cards (Tools, on SELECT).
+- Keeps templates: sets of saves (such as `BWNETCNF`) to put into cards and OPL VMCs in batch (Tools, on SELECT).
 - Shows every game card's saves on one screen, sorted by date or by name.
 
 ### Also
 - Every operation that uploads, writes or deletes data asks for confirmation; uploads can be cancelled with the Circle button.
-- Settings on START, in pages: sync all cards; Google Drive (account, backups per card, backup format, backup by save, Library on Drive); automatic sync (on or off, the SAS package, the IGR path); cards (device, new card size, OPL VMC folders); language; updates (check, channel); and About. Changes are saved to `SD2Cloud/sd2cloud.ini`.
+- Settings on START, in pages: sync all cards; Google Drive (account, backups per card, backup format, backup by save, Library on Drive); automatic sync (on or off, the SAS package, the IGR path); cards (device, new card size, OPL VMC folders, safety copies); updates (check, channel); language; video mode (Automatic, NTSC, PAL, 480p); and About. Changes are saved to `SD2Cloud/sd2cloud.ini`.
 - Returns to OPL on the MMCE, a memory card, USB, MX4SIO or the internal HDD (exFAT or APA), loading only the drivers of that device; after IGR it can also turn the console off.
 - Built-in updates, verified against the SHA-256 published on GitHub.
 - Interface inspired by the PlayStation BB Navigator, with sound effects.
 - English, Portuguese, Spanish, Russian, Ukrainian and Japanese.
 
-**Installation:** extract `SD2Cloud-v2.1.zip` to the root of the sd2psx microSD and open SD2Cloud from the OPL Apps tab. With no sd2psx, extract it to a USB drive, an MX4SIO or the internal HDD instead. See README.txt for details. Extracting the zip over an installation keeps your settings; `Extras/sd2cloud.example.ini` explains every setting.
+**Installation:** extract `SD2Cloud-v2.2.zip` to the root of the sd2psx microSD and open SD2Cloud from the OPL Apps tab. With no sd2psx, extract it to a USB drive, an MX4SIO or the internal HDD instead. See README.txt for details. Extracting the zip over an installation keeps your settings; `Extras/sd2cloud.example.ini` explains every setting.
 
-The full list of changes since 2.0: https://github.com/oMrRexD/sd2cloud/compare/v2.0...v2.1
+The full list of changes since 2.1: https://github.com/oMrRexD/sd2cloud/compare/v2.1...v2.2
 
 ---
 
 **Gerencie e proteja os cartões de memória do seu PS2, direto no console.**
 
-**Novidades da 2.1**
-- **Depois do IGR, você escolhe:** enquanto a sincronização automática roda depois de um jogo, o Triângulo (**Saída**) escolhe o que abre quando ela termina, só desta vez: outro programa da `APPS`, o próprio SD2Cloud, o Browser do PS2 ou **Desligar o PS2**. A sincronização continua enquanto você escolhe, a escolha aparece no canto superior direito e vale também se a sincronização for cancelada. Para desligar o PS2 depois de toda sincronização, escolha **Desligar o PS2** em Ajustes > Sincronização automática > Saída do IGR. Antes de o console desligar, o SD2Cloud avisa por 5 segundos, e o Círculo (**Não desligar**) abre o programa em vez disso. O HD interno é colocado em repouso antes.
-- **Desligar o PS2 pela tela principal:** o Círculo (sair) agora também oferece **Desligar o PS2**, ao lado dos programas e do Browser do PS2.
-- **Substituir um save ao copiar, mover ou importar:** um cartão que já tem um save na mesma pasta não recusa mais o que você cola ou importa. O SD2Cloud pergunta, mostrando quando o do cartão e o novo foram salvos (em amarelo quando o do cartão é o mais recente), e o X (**Substituir**) põe o novo no lugar. O antigo fica guardado até o novo ser gravado, e volta se o novo não puder ser gravado. Quando outros saves também vão, o Quadrado (**Manter os existentes**) deixa os que já estão lá e copia o resto.
-- **Cartão sem espaço:** colar num cartão sem espaço suficiente agora mostra quanto é necessário e quanto está livre, e oferece um **Novo cartão** do jogo (quando os saves são todos de um jogo) ou a **Biblioteca**.
-- **Cópias de segurança, agora opcionais e também de saves:** Ajustes > Cartões > **Cópias de segurança**, desativadas até você ativar (na 2.0 o cartão inteiro era sempre copiado). Ativadas, o SD2Cloud guarda uma cópia do cartão antes de ele ser excluído, redimensionado ou ter os saves movidos, e uma cópia do save antes de ele ser excluído ou substituído. Ferramentas > Cópias de segurança lista as cópias por data, diz de que é cada uma e restaura (um save vai para o cartão que você escolher). Ficam as 10 cópias mais novas de cartões e as 30 de saves.
-- **O cartão do sd2psx na aba Arquivos:** com sd2psx, o cartão que ele está usando também aparece na aba Arquivos, como **Memory Card 1** (ou 2, pelo slot), ao lado do Memory Card do outro slot, com a figura e o nome. O X o abre, como na aba Cartões. A linha do Memory Card também mostra o espaço livre.
-- **Correções:** excluir um cartão dentro da pasta de um jogo não pula mais para a pasta de outro jogo: a pasta continua aberta, no cartão que sobrou (quando sai o último cartão, aparece a pasta ao lado). Em espanhol, russo e ucraniano, o aviso das cópias de segurança chama a tela Ferramentas pelo mesmo nome que a própria tela usa.
+**Novidades da 2.2**
+- **Templates para VMCs do OPL (#3):** **Ferramentas > Templates** agora cobre também os VMCs do OPL (`.bin`), do mesmo jeito que os cartões Game ID — ideal para saves compartilhados como a configuração de rede (`BWNETCNF`):
+  - **Aplicar template > Todos os VMCs do OPL** aplica em lote os saves que faltam em todos os VMCs do OPL.
+  - **Aplicar template > Atualizar saves existentes** agora deixa escolher **Todos os cartões de jogo**, **Todos os VMCs do OPL** ou **Selecionar cartões** para substituir apenas versões antigas dos saves do template, sem mexer nos outros saves.
+  - As verificações do template padrão na abertura, a aplicação automática no IGR (inclusive sem sd2psx) e os novos VMCs criados no SD2Cloud agora também incluem VMCs do OPL.
+  - Obrigado a @carl0sjt pela sugestão.
+- **Modo de vídeo (#4):** nova opção **Ajustes > Modo de vídeo** (e `[general] video` no `sd2cloud.ini`) com **Automático** (região do console), **NTSC (480i)**, **PAL (576i)** e **480p** (progressivo). Usuários de PS2 PAL agora podem forçar NTSC (640×448 @ 60 Hz) ou 480p para que o texto não fique achatado verticalmente. A troca aplica na hora com confirmação em 10 segundos e volta automaticamente ao modo anterior se a TV perder sincronismo ou você não confirmar. O fundo também passa a preencher todas as 512 linhas em PAL.
+  - Obrigado a @rykotxet pelo relato e pelos testes em um PS2 PAL.
+- **Verificação de atualizações na beta:** nas builds beta, **Verificar atualizações** agora mostra também o commit da beta instalada quando já está atualizada, em vez de exibir apenas a versão base.
 
 **Como atualizar:** Ajustes > Atualizações > Verificar atualizações, ou extraia o zip novo por cima da instalação (as suas configurações são mantidas).
 
-**Instalação:** extraia o `SD2Cloud-v2.1.zip` na raiz do microSD do sd2psx e abra o SD2Cloud pela aba Apps do OPL. Sem sd2psx, extraia num pendrive, num MX4SIO ou no HD interno. Consulte o LEIA-ME.txt para mais detalhes. O `Extras/sd2cloud.example.ini` explica cada configuração.
+**Instalação:** extraia o `SD2Cloud-v2.2.zip` na raiz do microSD do sd2psx e abra o SD2Cloud pela aba Apps do OPL. Sem sd2psx, extraia num pendrive, num MX4SIO ou no HD interno. Consulte o LEIA-ME.txt para mais detalhes. O `Extras/sd2cloud.example.ini` explica cada configuração.
 
-A lista completa de alterações desde a 2.0: https://github.com/oMrRexD/sd2cloud/compare/v2.0...v2.1
+A lista completa de alterações desde a 2.1: https://github.com/oMrRexD/sd2cloud/compare/v2.1...v2.2
